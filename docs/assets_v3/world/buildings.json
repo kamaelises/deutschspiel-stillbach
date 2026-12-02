@@ -1,0 +1,30 @@
+{
+  "_note": "25.11 Epoch-5 (M5 Gebäude; tasks\\EPOCH_WAR.md §5–§6, EPOCH_CODE_STUDY §4 (8), EPOCH_REF). Читает proto\\epoch_build.js. Вид дома = эпоха деревни (Epoch.cur(); в «Только игра» — по Stufe) И закрытые базовые потребности (Anno): needs.<эпоха>.basis — главы-темы (DSMode.chapters: done >= total). Нет потребностей — дом ждёт (не деградирует, без наказания). luxus — только косметика (цветы, вымпелы, флаги). ref: house:N = town.json houses[N], building:K = town.json buildings[K] (box/door/area берутся оттуда — хитбоксы и двери не двигаются). chim — труба (fx.json chimneys, дым из fx.js идёт оттуда). Главы B1 (17–32) — [предлагаю], уроков A2 ещё нет. Арт свой, программно (epoch_build.js).",
+  "buildings": [
+    { "id": "eltern", "ref": "house:0", "de": "das Elternhaus", "ru": "родительский дом", "style": "home", "wall": "gelb", "chim": null, "plus": "elternhaus",
+      "looks": { "A1": "bg", "A2": "eb_eltern_A2", "B1": "eb_eltern_B1" }, "residents": { "A1": 3, "A2": 4, "B1": 5 },
+      "needs": { "A2": { "basis": [7, 8], "luxus": [9], "topic_de": "die Familie, die Wohnung", "topic": "семья, жильё" }, "B1": { "basis": [20], "luxus": [24], "topic_de": "Wohnen in der Stadt", "topic": "жизнь в городе" } } },
+    { "id": "laden", "ref": "building:laden", "de": "die Bäckerei", "ru": "пекарня", "style": "shop", "wall": "creme", "chim": [1062, 291], "plus": "laden",
+      "looks": { "A1": "bg", "A2": "eb_laden_A2", "B1": "eb_laden_B1" }, "residents": { "A1": 2, "A2": 3, "B1": 4 },
+      "needs": { "A2": { "basis": [4, 6], "luxus": [16], "topic_de": "Essen und Trinken", "topic": "еда и напитки" }, "B1": { "basis": [18], "luxus": [22], "topic_de": "Einkaufen und Handel", "topic": "покупки и торговля" } } },
+    { "id": "gildenhaus", "ref": "building:gildenhaus", "de": "das Gildenhaus", "ru": "дом гильдии", "style": "guild", "wall": "creme", "chim": null, "plus": "gildenhaus",
+      "looks": { "A1": "bg", "A2": "eb_gildenhaus_A2", "B1": "eb_gildenhaus_B1" }, "residents": { "A1": 0, "A2": 0, "B1": 0 },
+      "needs": { "A2": { "basis": [2, 10], "luxus": [14], "topic_de": "Kontakte, neu hier", "topic": "знакомства, новичок" }, "B1": { "basis": [21], "luxus": [26], "topic_de": "Ämter und Formulare", "topic": "учреждения и бланки" } } },
+    { "id": "kirche", "ref": "building:kirche", "de": "die Kirche", "ru": "церковь", "style": "church", "wall": "stein", "chim": null, "plus": "kirche",
+      "looks": { "A1": "bg", "A2": "eb_kirche_A2", "B1": "eb_kirche_B1" }, "residents": { "A1": 0, "A2": 0, "B1": 0 },
+      "needs": { "A2": { "basis": [5, 11], "luxus": [15], "topic_de": "die Woche, Feste", "topic": "неделя, праздники" }, "B1": { "basis": [23], "luxus": [28], "topic_de": "Kultur und Geschichte", "topic": "культура и история" } } },
+    { "id": "haus1", "ref": "house:1", "de": "das Wohnhaus", "ru": "жилой дом", "style": "home", "wall": "ziegel", "chim": [805, 1095], "plus": null,
+      "looks": { "A1": "bg", "A2": "eb_haus1_A2", "B1": "eb_haus1_B1" }, "residents": { "A1": 4, "A2": 6, "B1": 9 },
+      "needs": { "A2": { "basis": [8], "luxus": [13], "topic_de": "die Wohnung", "topic": "квартира" }, "B1": { "basis": [19], "luxus": [25], "topic_de": "Nachbarn", "topic": "соседи" } } },
+    { "id": "haus2", "ref": "house:2", "de": "das Wohnhaus", "ru": "жилой дом", "style": "home", "wall": "blau", "chim": [1230, 1107], "plus": null,
+      "looks": { "A1": "bg", "A2": "eb_haus2_A2", "B1": "eb_haus2_B1" }, "residents": { "A1": 4, "A2": 6, "B1": 9 },
+      "needs": { "A2": { "basis": [7], "luxus": [9], "topic_de": "die Familie", "topic": "семья" }, "B1": { "basis": [24], "luxus": [29], "topic_de": "Alltag", "topic": "быт" } } },
+    { "id": "haus3", "ref": "house:3", "de": "das Wohnhaus", "ru": "жилой дом", "style": "home", "wall": "rosa", "chim": [2178, 1227], "plus": null,
+      "looks": { "A1": "bg", "A2": "eb_haus3_A2", "B1": "eb_haus3_B1" }, "residents": { "A1": 3, "A2": 5, "B1": 7 },
+      "needs": { "A2": { "basis": [12], "luxus": [16], "topic_de": "unterwegs", "topic": "в пути" }, "B1": { "basis": [27], "luxus": [31], "topic_de": "Reisen", "topic": "путешествия" } } }
+  ],
+  "port": {
+    "_note": "der Hafen на континенте (continent.js, сцена Kontinent): вид по эпохе деревни (DomiNations: порт тоже меняется; EPOCH_REF: A1 Steg -> A2 Hafen -> B1 Werft). Хук — событие create сцены, continent.js не меняется. Корабли-призраки у причала — линия флота: A2 Kogge, B1 Fregatte.",
+    "A2": { "de": "der Hafen", "ship": "die Kogge" }, "B1": { "de": "die Werft", "ship": "die Fregatte" }
+  }
+}

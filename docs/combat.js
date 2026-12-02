@@ -368,6 +368,7 @@
     return true;
   }
   function strike(sc, t, dmg, pal, col, big, done) {
+    try { const q = window.Equip && Equip.fx ? +Equip.fx('dungeon') || 0 : 0; if (q > 0 && dmg > 0) { dmg += Math.round(dmg * q); if (sc.__cb && sc.__cb.fight) sc.__cb.fight.lastDmg = dmg; } } catch (e) {}   // Equip 25.11: Ausrüstung +3–10 % урона (кап 15 %)
     const hero = sc.walker || sc.hero, dx = Math.sign(t.spr.x - hero.x) || 1;
     sc.tweens.add({ targets: hero, x: hero.x + dx * 22, duration: 110, yoyo: true, onUpdate: () => sc.heroShadow && sc.heroShadow.setPosition(hero.x, hero.y - 2) });
     sc.time.delayedCall(120, () => {
@@ -589,9 +590,10 @@
     const R = window.Rewards, l0 = lvl(), P = payFight(F.coins, F.xp), coins = P.coins, xp = P.xp, capped = P.capped && !!R;
     const up = lvl() > l0; if (up) state.hp = hpMax(); mana(manaMax()); store.set(state); heroPlate(true);
     const words = F.won.map(w => `<div class="cb-w"><b style="color:${COL[w.art]}">${w.art}</b> ${w.w}<small class="cb-ru">${w.ru || ''}</small></div>`).join('');
+    let eq = ''; try { eq = window.Equip && Equip.onFight ? Equip.onFight(sc) || '' : ''; } catch (e) {}   // Equip 25.11: в «Только игра» — шанс вещи за победу (кап caps_count.equipdrop)
     endPanel(`<div class="cb-big">Sieg!</div><small class="cb-ru">победа</small>
       <div class="cb-gain"><img src="assets_v3/icon_coin.png" alt=""> +${coins} Münzen · +${xp} XP${up ? ' · <b>Stufe ' + lvl() + '!</b>' : ''}</div>
-      <small class="cb-ru">+${coins} монет · +${xp} опыта${up ? ' · новый уровень' : ''} · мана снова полная</small>${capped ? `<div class="cb-cap" style="font-size:15px;margin-top:2px">${R.msg().de}</div><small class="cb-ru">${R.msg().ru}</small>` : ''}<div class="cb-words">${words}</div>`, 'Weiter', 'дальше', () => endFight(sc, 'win'));
+      <small class="cb-ru">+${coins} монет · +${xp} опыта${up ? ' · новый уровень' : ''} · мана снова полная</small>${capped ? `<div class="cb-cap" style="font-size:15px;margin-top:2px">${R.msg().de}</div><small class="cb-ru">${R.msg().ru}</small>` : ''}${eq}<div class="cb-words">${words}</div>`, 'Weiter', 'дальше', () => endFight(sc, 'win'));
     if (sc.__cb.opts.onVictory) sc.__cb.opts.onVictory({ coins, xp });
   }
   function defeat(sc) {

@@ -44,11 +44,13 @@
     const nm = (big ? 3 : 1 + rnd(2)) + (rar === 'h' ? 0 : 1); for (let i = 0; i < nm; i++) { const k = pick(Object.keys(MATS)); r.items.push({ kind: 'mat', k, n: 1 + rnd(big ? 3 : 2) + (rar === 'ss' || rar === 'l' ? 1 : 0) }); }
     if (big || rar !== 'h' || Math.random() < 0.45) r.items.push({ kind: 'pot', k: rar === 'ss' || rar === 'l' ? 'blick' : Math.random() < 0.7 ? 'heil' : 'blick', n: rar === 'l' ? 2 : 1 });
     if (rar === 'l') r.items.push({ kind: 'legend', k: 'rubin', n: 1 });   // сюжетная легенда: der Rubin (Album, ★★★), один раз
+    if (window.Equip && Equip.on && Equip.chestRoll) { const e = Equip.chestRoll(rar, tier); if (e) r.items.push({ kind: 'equip', k: 'eq_' + e, id: e, n: 1 }); }   // Equip 25.11: вещь (шанс по редкости сундука, equip.json chest_chance)
     return r;
   }
   function give(r, card) {
     const v = inv(); r.items.forEach(it => {
       if (it.kind === 'legend') { try { localStorage.setItem(LEG, it.k + ':' + Date.now()); } catch (e) {} if (window.Album && Album.add) Album.add(it.k, true); return; }
+      if (it.kind === 'equip') { const g = window.Equip && Equip.grant ? Equip.grant(it.id, 'chest') : null; if (g) { it.dup = g.dup; it.coins = g.coins; } return; }   // Equip: дубль -> монеты по капу
       const bag = it.kind === 'mat' ? v.mats : v.potions; bag[it.k] = (bag[it.k] || 0) + it.n; });
     if (card && !v.cards.includes(card)) v.cards.push(card); save(v);
     if (typeof setCoins === 'function' && typeof state !== 'undefined') setCoins(state.coins + r.coins);
@@ -96,7 +98,7 @@
     const anim = !!(window.AnimFX && c.chest && c.chest.img && c.sc && c.sc.sys && c.sc.sys.isActive());
     if (c.chest) { c.chest.opened = true; if (!anim && c.chest.img && c.chest.img.setTint) c.chest.img.setTint(0xb8a890); if (c.onOpen) c.onOpen(c.chest, r); }
     try { const o = JSON.parse(localStorage.getItem('ds_proto.opened')) || []; if (c.chest && c.chest.id) { o.push(c.chest.id); localStorage.setItem('ds_proto.opened', JSON.stringify(o)); } } catch (e) {}
-    const R = RAR[rar] || RAR.h, it = r.items.map(x => { const n = x.kind === 'legend' ? LEGEND[x.k] : (x.kind === 'mat' ? MATS : POTS)[x.k];
+    const R = RAR[rar] || RAR.h, it = r.items.map(x => { if (x.kind === 'equip') return window.Equip && Equip.lootHTML ? Equip.lootHTML(x) : ''; const n = x.kind === 'legend' ? LEGEND[x.k] : (x.kind === 'mat' ? MATS : POTS)[x.k];
       return `<div${x.kind === 'legend' ? ` style="color:${R[2]}"` : ''}><img src="${x.kind === 'legend' ? n[2] : ICON(x.k)}" alt="">${x.n} × ${n[0]}<span class="ru">${n[1]}</span></div>`; }).join('');
     let shown = false;
     const panel = () => {

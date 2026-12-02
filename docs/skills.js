@@ -211,7 +211,7 @@
   p.innerHTML = `<div class="top"><div class="ttl">Held &amp; Talente<small>герой и навыки</small></div><button class="ui ui-btn close" id="skClose">Zurück<span class="ru">назад</span></button></div>
     <div class="stat" id="skStat"></div><div class="tabs grp" id="skGrp"></div><div class="tabs" id="skTabs"></div><div class="list" id="skList"></div>`;
   let group = 'kampf', tab = 'wort';
-  const SPECIAL = ['forsch', 'inv', 'album'];
+  const SPECIAL = ['forsch', 'inv', 'album', 'equip'];             // equip — die Ausrüstung (equip.js, 25.11)
   const artHTML = (art, w) => (art ? `<b style="color:${COL[art]}">${art}</b> ${w}` : w);
   function condHTML(r) {
     const pc = Math.round(100 * Math.min(1, r.need ? r.cur / r.need : 1));
@@ -238,7 +238,7 @@
     const st = (typeof state !== 'undefined' ? state : window.state) || {}, lv = st.level || 1, xp = st.xp || 0, age = STAGE_TXT[stage()] || STAGE_TXT.A1;
     p.querySelector('#skStat').innerHTML = `Stufe <b>${lv}</b> · Erfahrung ${xp} · <b>Punkte: ${points()}</b> · Max: ${age[0]}<span class="ru">уровень героя растёт от боёв · очки навыков — от уроков (1 за урок, +3 за главу, +2 за босса) · Макс сейчас ${age[1]} (${stage()})</span>`;
     const G = [{ g: 'kampf', de: 'Kampf', ru: 'бой', col: '#b5523f' }, { g: 'leben', de: 'Leben', ru: 'мирная жизнь', col: '#5a8f2e' }]
-      .concat(window.Research ? [{ b: 'forsch', de: 'Forschung', ru: 'исследования', col: '#6a4fa0' }] : [], window.Loot ? [{ b: 'inv', de: 'Beutel', ru: 'сумка', col: '#8a6a2e' }] : [], window.Album ? [{ b: 'album', de: 'Album', ru: 'альбом', col: '#b0701a' }] : []);
+      .concat(window.Research ? [{ b: 'forsch', de: 'Forschung', ru: 'исследования', col: '#6a4fa0' }] : [], window.Loot ? [{ b: 'inv', de: 'Beutel', ru: 'сумка', col: '#8a6a2e' }] : [], window.Album ? [{ b: 'album', de: 'Album', ru: 'альбом', col: '#b0701a' }] : [], window.Equip && Equip.on ? [{ b: 'equip', de: 'Ausrüstung', ru: 'снаряжение', col: '#5e6670' }] : []);
     const special = SPECIAL.includes(tab);
     p.querySelector('#skGrp').innerHTML = G.map(x => { const on = x.b ? x.b === tab : !special && x.g === group;
       return `<button class="ui ui-btn${on ? ' on' : ''}" ${x.b ? `data-b="${x.b}"` : `data-g="${x.g}"`} style="border-bottom:4px solid ${x.col}">${x.de}<span class="ru">${x.ru}</span></button>`; }).join('');
@@ -248,6 +248,7 @@
       return `<button class="ui ui-btn${b.id === tab ? ' on' : ''}${o ? '' : ' fogt'}" data-b="${b.id}" style="border-bottom:4px solid ${o ? b.col : '#9c8a70'}"><span>${o ? artHTML(b.art, b.de) : '???'}</span><span class="ru">${o ? b.ru : 'в тумане'}</span></button>`; }).join('');
     if (tab === 'forsch' && window.Research) { Research.render(list); return; }     // die Forschung (research.js): таймер, монеты + материалы + слова
     if (tab === 'album' && window.Album) { Album.render(list); return; }   // альбом находок (album.js): 8 разделов, редкость, бестиарий
+    if (tab === 'equip' && window.Equip) { Equip.render(list); return; }   // die Ausrüstung: кукла Max, 5 слотов, вещи (equip.js)
     if (tab === 'inv') {                                             // the bag: what chests gave (potions, materials for the village, word cards)
       const v = Loot.inv(), row = (de, ru, n, k) => `<div class="sk"><img class="ico" src="${Loot.ICON(k)}" alt=""><div class="info"><div class="nm">${de}<span class="ru">${ru}</span></div></div><div class="nm" style="min-width:56px;text-align:right">× ${n}</div></div>`;
       const pots = Object.entries(Loot.POTS).map(([k, [de, ru]]) => row(de, ru, v.potions[k] || 0, k)).join('');

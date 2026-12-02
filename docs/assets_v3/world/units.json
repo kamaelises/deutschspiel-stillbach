@@ -1,0 +1,1173 @@
+{
+ "version": 1,
+ "about": "Epoch-4 (M2 Armee + Kampf, tasks\\EPOCH_WAR.md) 25.11: Einheiten nach Epochen, Wörter und Themen aus den Kapiteln (assets_v3/enemies/nouns.json + Verben der Kapitel), Kosten in Münzen. Liest proto/kampf.js (nur mit Flag ?war=1 / DS_WAR='1'). Kein Blut, keine zerstörten Häuser, keine Bomben: der Gegner wird «überzeugt» und wird Verbündeter.",
+ "from_chapter": 6,
+ "squad_max": 6,
+ "round_s": 60,
+ "mut_base": 10,
+ "kaserne": {
+  "x": 1044,
+  "y": 2100,
+  "stand": [
+   1044,
+   2124
+  ],
+  "note": "freie Wiese am Weg unter dem Rathaus-Bauplatz (app\\checks\\_kampf_spot.py: begehbar, keine Plots/Häuser/Sprites)"
+ },
+ "dmg": {
+  "base": 24,
+  "extra": 12,
+  "scale": 25,
+  "acc_low": 0.6,
+  "stab_add": 12,
+  "w_word": 0.7,
+  "stab_full": 21,
+  "flank": 2,
+  "foe": 0.6,
+  "combo_str": 2,
+  "combo_max": 6,
+  "note": "Schaden = (base + extra*r) * exp((Stärke A - Stärke V) / scale), r in [0,1) fest aus Tag + Kampf-id + Schlag-Nummer (Neustart = gleiche Würfe). Lektionen: Stärke = str * (acc_low + (1-acc_low) * Trefferquote) + stab_add * min(1, (0.7 * FSRS Wort + 0.3 * Trupp-Mittel) / stab_full)) * (1 + Ausrüstung Equip.fx(kampf) 0..0.15) + flank je weitere Einheit + Kombo; Fehler: Gegner trifft (Stärke Ziel gegen Mittel des Trupps) * foe. stability = FSRS der Karte mit dem Wort (IndexedDB deutschspiel/cards)"
+ },
+ "reward": {
+  "coins": 6,
+  "xp": 10,
+  "kind": "war",
+  "note": "1x pro Tag (Rewards.once('war:Tag')) + Rewards.coins(…,'war') (caps_day.war setzt Epoch-3 in economy.json); Übung und Verbündete: 0"
+ },
+ "antifarm": {
+  "ruf_gain_day": 4,
+  "cost_cap": 14,
+  "refund": 1,
+  "note": "Einheiten = Ausgabe (Eco.spend), Entlassen gibt genau den Preis zurück (kein Gewinn); erste Wache gratis (einmal); Niederlage: nichts geht verloren, dasselbe Ziel erst morgen wieder"
+ },
+ "units": [
+  {
+   "id": "wache",
+   "epoch": "A1",
+   "art": "die",
+   "de": "Wache",
+   "ru": "стражник",
+   "en": "guard",
+   "cost": 4,
+   "atk": 3,
+   "mut": 6,
+   "say": {
+    "de": "Die Wache passt auf das Dorf auf.",
+    "ru": "стражник охраняет деревню",
+    "en": "the guard watches over the village"
+   },
+   "chapters": [
+    3,
+    5
+   ],
+   "topics": [
+    {
+     "de": "Dinge und Orte",
+     "ru": "вещи и места",
+     "en": "things and places"
+    },
+    {
+     "de": "die Zeit",
+     "ru": "время",
+     "en": "time"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "der",
+     "w": "Schlüssel",
+     "ru": "ключ",
+     "en": "key"
+    },
+    {
+     "art": "die",
+     "w": "Tasche",
+     "ru": "сумка",
+     "en": "bag"
+    },
+    {
+     "art": "der",
+     "w": "Turm",
+     "ru": "башня",
+     "en": "tower"
+    },
+    {
+     "art": "die",
+     "w": "Brücke",
+     "ru": "мост",
+     "en": "bridge"
+    },
+    {
+     "art": "die",
+     "w": "Uhr",
+     "ru": "часы",
+     "en": "clock"
+    },
+    {
+     "art": "die",
+     "w": "Woche",
+     "ru": "неделя",
+     "en": "week"
+    },
+    {
+     "art": "der",
+     "w": "Tag",
+     "ru": "день",
+     "en": "day"
+    },
+    {
+     "art": "die",
+     "w": "Nacht",
+     "ru": "ночь",
+     "en": "night"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "kommen",
+     "ru": "приходить",
+     "en": "to come",
+     "f": [
+      "komme",
+      "kommst",
+      "kommt",
+      "kommen",
+      "kommt",
+      "kommen"
+     ]
+    },
+    {
+     "inf": "gehen",
+     "ru": "идти",
+     "en": "to go",
+     "f": [
+      "gehe",
+      "gehst",
+      "geht",
+      "gehen",
+      "geht",
+      "gehen"
+     ]
+    },
+    {
+     "inf": "wohnen",
+     "ru": "жить (где-то)",
+     "en": "to live (somewhere)",
+     "f": [
+      "wohne",
+      "wohnst",
+      "wohnt",
+      "wohnen",
+      "wohnt",
+      "wohnen"
+     ]
+    }
+   ],
+   "tier": 1,
+   "cls": "inf",
+   "stufe": 5,
+   "str": 20,
+   "upgradesTo": "ritter"
+  },
+  {
+   "id": "bogen",
+   "epoch": "A1",
+   "art": "der",
+   "de": "Bogenschütze",
+   "ru": "лучник",
+   "en": "archer",
+   "cost": 5,
+   "atk": 4,
+   "mut": 4,
+   "say": {
+    "de": "Der Bogenschütze trifft aus der Ferne.",
+    "ru": "лучник попадает издалека",
+    "en": "the archer hits from far away"
+   },
+   "chapters": [
+    4,
+    6
+   ],
+   "topics": [
+    {
+     "de": "Essen und Trinken",
+     "ru": "еда и напитки",
+     "en": "food and drink"
+    },
+    {
+     "de": "Einkaufen",
+     "ru": "покупки",
+     "en": "shopping"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "das",
+     "w": "Brot",
+     "ru": "хлеб",
+     "en": "bread"
+    },
+    {
+     "art": "der",
+     "w": "Käse",
+     "ru": "сыр",
+     "en": "cheese"
+    },
+    {
+     "art": "die",
+     "w": "Suppe",
+     "ru": "суп",
+     "en": "soup"
+    },
+    {
+     "art": "die",
+     "w": "Flasche",
+     "ru": "бутылка",
+     "en": "bottle"
+    },
+    {
+     "art": "der",
+     "w": "Kaffee",
+     "ru": "кофе",
+     "en": "coffee"
+    },
+    {
+     "art": "das",
+     "w": "Wasser",
+     "ru": "вода",
+     "en": "water"
+    },
+    {
+     "art": "die",
+     "w": "Tasse",
+     "ru": "чашка",
+     "en": "cup"
+    },
+    {
+     "art": "der",
+     "w": "Kuchen",
+     "ru": "пирог",
+     "en": "cake"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "trinken",
+     "ru": "пить",
+     "en": "to drink",
+     "f": [
+      "trinke",
+      "trinkst",
+      "trinkt",
+      "trinken",
+      "trinkt",
+      "trinken"
+     ]
+    },
+    {
+     "inf": "kaufen",
+     "ru": "покупать",
+     "en": "to buy",
+     "f": [
+      "kaufe",
+      "kaufst",
+      "kauft",
+      "kaufen",
+      "kauft",
+      "kaufen"
+     ]
+    },
+    {
+     "inf": "essen",
+     "ru": "есть (кушать)",
+     "en": "to eat",
+     "f": [
+      "esse",
+      "isst",
+      "isst",
+      "essen",
+      "esst",
+      "essen"
+     ]
+    }
+   ],
+   "tier": 1,
+   "cls": "arch",
+   "stufe": 5,
+   "str": 22,
+   "upgradesTo": null
+  },
+  {
+   "id": "ritter",
+   "epoch": "A2",
+   "art": "der",
+   "de": "Ritter",
+   "ru": "рыцарь",
+   "en": "knight",
+   "cost": 8,
+   "atk": 5,
+   "mut": 8,
+   "say": {
+    "de": "Der Ritter ist stark und mutig.",
+    "ru": "рыцарь сильный и смелый",
+    "en": "the knight is strong and brave"
+   },
+   "chapters": [
+    7,
+    8
+   ],
+   "topics": [
+    {
+     "de": "die Familie",
+     "ru": "семья",
+     "en": "family"
+    },
+    {
+     "de": "die Wohnung",
+     "ru": "квартира",
+     "en": "flat"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "die",
+     "w": "Familie",
+     "ru": "семья",
+     "en": "family"
+    },
+    {
+     "art": "der",
+     "w": "Bruder",
+     "ru": "брат",
+     "en": "brother"
+    },
+    {
+     "art": "die",
+     "w": "Schwester",
+     "ru": "сестра",
+     "en": "sister"
+    },
+    {
+     "art": "der",
+     "w": "Nachbar",
+     "ru": "сосед",
+     "en": "neighbour"
+    },
+    {
+     "art": "die",
+     "w": "Wohnung",
+     "ru": "квартира",
+     "en": "flat"
+    },
+    {
+     "art": "die",
+     "w": "Küche",
+     "ru": "кухня",
+     "en": "kitchen"
+    },
+    {
+     "art": "das",
+     "w": "Zimmer",
+     "ru": "комната",
+     "en": "room"
+    },
+    {
+     "art": "der",
+     "w": "Garten",
+     "ru": "сад",
+     "en": "garden"
+    },
+    {
+     "art": "der",
+     "w": "Schrank",
+     "ru": "шкаф",
+     "en": "wardrobe"
+    },
+    {
+     "art": "das",
+     "w": "Haus",
+     "ru": "дом",
+     "en": "house"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "haben",
+     "ru": "иметь",
+     "en": "to have",
+     "f": [
+      "habe",
+      "hast",
+      "hat",
+      "haben",
+      "habt",
+      "haben"
+     ]
+    },
+    {
+     "inf": "schlafen",
+     "ru": "спать",
+     "en": "to sleep",
+     "f": [
+      "schlafe",
+      "schläfst",
+      "schläft",
+      "schlafen",
+      "schlaft",
+      "schlafen"
+     ]
+    }
+   ],
+   "tier": 2,
+   "cls": "inf",
+   "stufe": 10,
+   "str": 28,
+   "upgradesTo": null
+  },
+  {
+   "id": "katapult",
+   "epoch": "A2",
+   "art": "das",
+   "de": "Katapult",
+   "ru": "катапульта",
+   "en": "catapult",
+   "cost": 10,
+   "atk": 6,
+   "mut": 4,
+   "say": {
+    "de": "Das Katapult wirft Blumen über die Mauer.",
+    "ru": "катапульта бросает цветы через стену",
+    "en": "the catapult throws flowers over the wall"
+   },
+   "chapters": [
+    9,
+    11
+   ],
+   "topics": [
+    {
+     "de": "die Freizeit",
+     "ru": "свободное время",
+     "en": "free time"
+    },
+    {
+     "de": "Feste",
+     "ru": "праздники",
+     "en": "celebrations"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "der",
+     "w": "Ball",
+     "ru": "мяч",
+     "en": "ball"
+    },
+    {
+     "art": "das",
+     "w": "Kino",
+     "ru": "кино",
+     "en": "cinema"
+    },
+    {
+     "art": "das",
+     "w": "Schwimmbad",
+     "ru": "бассейн",
+     "en": "swimming pool"
+    },
+    {
+     "art": "das",
+     "w": "Glas",
+     "ru": "стакан",
+     "en": "glass"
+    },
+    {
+     "art": "die",
+     "w": "Gitarre",
+     "ru": "гитара",
+     "en": "guitar"
+    },
+    {
+     "art": "der",
+     "w": "Geburtstag",
+     "ru": "день рождения",
+     "en": "birthday"
+    },
+    {
+     "art": "das",
+     "w": "Geschenk",
+     "ru": "подарок",
+     "en": "present"
+    },
+    {
+     "art": "das",
+     "w": "Buch",
+     "ru": "книга",
+     "en": "book"
+    },
+    {
+     "art": "der",
+     "w": "Sommer",
+     "ru": "лето",
+     "en": "summer"
+    },
+    {
+     "art": "der",
+     "w": "Winter",
+     "ru": "зима",
+     "en": "winter"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "spielen",
+     "ru": "играть",
+     "en": "to play",
+     "f": [
+      "spiele",
+      "spielst",
+      "spielt",
+      "spielen",
+      "spielt",
+      "spielen"
+     ]
+    },
+    {
+     "inf": "sehen",
+     "ru": "видеть, смотреть",
+     "en": "to see",
+     "f": [
+      "sehe",
+      "siehst",
+      "sieht",
+      "sehen",
+      "seht",
+      "sehen"
+     ]
+    },
+    {
+     "inf": "lesen",
+     "ru": "читать",
+     "en": "to read",
+     "f": [
+      "lese",
+      "liest",
+      "liest",
+      "lesen",
+      "lest",
+      "lesen"
+     ]
+    }
+   ],
+   "tier": 2,
+   "cls": "siege",
+   "stufe": 10,
+   "str": 28,
+   "upgradesTo": "kanone"
+  },
+  {
+   "id": "kanone",
+   "epoch": "B1",
+   "art": "die",
+   "de": "Kanone",
+   "ru": "пушка",
+   "en": "cannon",
+   "cost": 12,
+   "atk": 7,
+   "mut": 5,
+   "say": {
+    "de": "Die Kanone schießt Konfetti.",
+    "ru": "пушка стреляет конфетти",
+    "en": "the cannon shoots confetti"
+   },
+   "chapters": [
+    12,
+    13
+   ],
+   "topics": [
+    {
+     "de": "Verkehr und Reisen",
+     "ru": "транспорт и поездки",
+     "en": "transport and travel"
+    },
+    {
+     "de": "die Gesundheit",
+     "ru": "здоровье",
+     "en": "health"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "der",
+     "w": "Zug",
+     "ru": "поезд",
+     "en": "train"
+    },
+    {
+     "art": "die",
+     "w": "Straßenbahn",
+     "ru": "трамвай",
+     "en": "tram"
+    },
+    {
+     "art": "die",
+     "w": "Haltestelle",
+     "ru": "остановка",
+     "en": "stop"
+    },
+    {
+     "art": "die",
+     "w": "Fahrkarte",
+     "ru": "билет",
+     "en": "ticket"
+    },
+    {
+     "art": "das",
+     "w": "Gleis",
+     "ru": "путь (на вокзале)",
+     "en": "platform track"
+    },
+    {
+     "art": "die",
+     "w": "Reise",
+     "ru": "поездка",
+     "en": "trip"
+    },
+    {
+     "art": "der",
+     "w": "Arzt",
+     "ru": "врач",
+     "en": "doctor"
+    },
+    {
+     "art": "der",
+     "w": "Kopf",
+     "ru": "голова",
+     "en": "head"
+    },
+    {
+     "art": "das",
+     "w": "Fieber",
+     "ru": "жар",
+     "en": "fever"
+    },
+    {
+     "art": "die",
+     "w": "Tablette",
+     "ru": "таблетка",
+     "en": "tablet"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "fahren",
+     "ru": "ехать",
+     "en": "to drive, to go",
+     "f": [
+      "fahre",
+      "fährst",
+      "fährt",
+      "fahren",
+      "fahrt",
+      "fahren"
+     ]
+    },
+    {
+     "inf": "nehmen",
+     "ru": "брать",
+     "en": "to take",
+     "f": [
+      "nehme",
+      "nimmst",
+      "nimmt",
+      "nehmen",
+      "nehmt",
+      "nehmen"
+     ]
+    },
+    {
+     "inf": "helfen",
+     "ru": "помогать",
+     "en": "to help",
+     "f": [
+      "helfe",
+      "hilfst",
+      "hilft",
+      "helfen",
+      "helft",
+      "helfen"
+     ]
+    }
+   ],
+   "tier": 3,
+   "cls": "siege",
+   "stufe": 15,
+   "str": 34,
+   "upgradesTo": null
+  },
+  {
+   "id": "kavallerie",
+   "epoch": "B1",
+   "art": "die",
+   "de": "Kavallerie",
+   "ru": "конница",
+   "en": "cavalry",
+   "cost": 14,
+   "atk": 7,
+   "mut": 6,
+   "say": {
+    "de": "Die Kavallerie reitet schnell.",
+    "ru": "конница скачет быстро",
+    "en": "the cavalry rides fast"
+   },
+   "chapters": [
+    14,
+    16
+   ],
+   "topics": [
+    {
+     "de": "Hotel und Arbeit",
+     "ru": "гостиница и работа",
+     "en": "hotel and work"
+    },
+    {
+     "de": "der Markt im Winter",
+     "ru": "зимний рынок",
+     "en": "the winter market"
+    }
+   ],
+   "nouns": [
+    {
+     "art": "das",
+     "w": "Hotel",
+     "ru": "гостиница",
+     "en": "hotel"
+    },
+    {
+     "art": "die",
+     "w": "Dusche",
+     "ru": "душ",
+     "en": "shower"
+    },
+    {
+     "art": "das",
+     "w": "Licht",
+     "ru": "свет",
+     "en": "light"
+    },
+    {
+     "art": "das",
+     "w": "Problem",
+     "ru": "проблема",
+     "en": "problem"
+    },
+    {
+     "art": "die",
+     "w": "Frage",
+     "ru": "вопрос",
+     "en": "question"
+    },
+    {
+     "art": "die",
+     "w": "Nachricht",
+     "ru": "сообщение",
+     "en": "message"
+    },
+    {
+     "art": "die",
+     "w": "Firma",
+     "ru": "фирма",
+     "en": "company"
+    },
+    {
+     "art": "der",
+     "w": "Honig",
+     "ru": "мёд",
+     "en": "honey"
+    },
+    {
+     "art": "die",
+     "w": "Kerze",
+     "ru": "свеча",
+     "en": "candle"
+    },
+    {
+     "art": "der",
+     "w": "Stern",
+     "ru": "звезда",
+     "en": "star"
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "arbeiten",
+     "ru": "работать",
+     "en": "to work",
+     "f": [
+      "arbeite",
+      "arbeitest",
+      "arbeitet",
+      "arbeiten",
+      "arbeitet",
+      "arbeiten"
+     ]
+    },
+    {
+     "inf": "wissen",
+     "ru": "знать",
+     "en": "to know",
+     "f": [
+      "weiß",
+      "weißt",
+      "weiß",
+      "wissen",
+      "wisst",
+      "wissen"
+     ]
+    }
+   ],
+   "tier": 3,
+   "cls": "cav",
+   "stufe": 15,
+   "str": 34,
+   "upgradesTo": null
+  }
+ ],
+ "pronouns": [
+  "ich",
+  "du",
+  "er",
+  "wir",
+  "ihr"
+ ],
+ "targets": [
+  {
+   "id": "puppe",
+   "practice": true,
+   "art": "die",
+   "de": "Strohpuppe",
+   "ru": "соломенное чучело (тренировка)",
+   "en": "straw dummy (practice)",
+   "hp": 150,
+   "atk": 2,
+   "garrison": {
+    "wall": 0,
+    "groups": [
+     [
+      "inf",
+      1,
+      100,
+      10
+     ]
+    ]
+   },
+   "str": 12,
+   "terrain": "wiese"
+  },
+  {
+   "id": "seedorf",
+   "de": "Seedorf",
+   "ru": "Озёрная деревня",
+   "en": "Lake village",
+   "style": "freundlich",
+   "hp": 100,
+   "atk": 3,
+   "color": "#3a7be0",
+   "chief": {
+    "de": "Lena",
+    "ru": "Лена, староста-девочка",
+    "en": "Lena, the girl in charge"
+   },
+   "ask": {
+    "de": "Du hast gewonnen! Wollen wir Freunde sein?",
+    "ru": "ты победил! Давай дружить?",
+    "en": "you won! Shall we be friends?"
+   },
+   "ok": {
+    "de": "Ja, gern! Danke dir, Lena!",
+    "ru": "да, с радостью! Спасибо тебе, Лена!",
+    "en": "yes, gladly! Thank you, Lena!"
+   },
+   "no": {
+    "de": "Ja, gern. Vielen Dank, Frau Lena!",
+    "ru": "да. Большое спасибо, госпожа Лена!",
+    "en": "yes. Thank you very much, Mrs Lena!"
+   },
+   "hint": {
+    "de": "Lena ist ein Kind — zu Kindern sagt man «du».",
+    "ru": "Лена — ребёнок: детям говорят «du»",
+    "en": "Lena is a child: say «du» to children"
+   },
+   "no_ruf": "kind",
+   "garrison": {
+    "wall": 0,
+    "groups": [
+     [
+      "arch",
+      2,
+      50,
+      16
+     ],
+     [
+      "inf",
+      1,
+      60,
+      16
+     ]
+    ]
+   },
+   "str": 20,
+   "terrain": "fluss"
+  },
+  {
+   "id": "bergdorf",
+   "de": "Bergdorf",
+   "ru": "Горная деревня",
+   "en": "Mountain village",
+   "style": "formell",
+   "hp": 140,
+   "atk": 4,
+   "color": "#2f9a4f",
+   "chief": {
+    "de": "Frau Graf",
+    "ru": "госпожа Граф, бургомистр",
+    "en": "Mrs Graf, the mayor"
+   },
+   "ask": {
+    "de": "Du hast gewonnen. Wollen wir Freunde sein?",
+    "ru": "ты победил. Давай дружить?",
+    "en": "you won. Shall we be friends?"
+   },
+   "ok": {
+    "de": "Ja, gern. Vielen Dank, Frau Graf!",
+    "ru": "да, с радостью. Большое спасибо, госпожа Граф!",
+    "en": "yes, gladly. Thank you very much, Mrs Graf!"
+   },
+   "no": {
+    "de": "Ja, klar. Danke dir!",
+    "ru": "да, конечно. Спасибо тебе!",
+    "en": "sure. Thanks to you!"
+   },
+   "hint": {
+    "de": "Mit Frau Graf spricht man per Sie: «Vielen Dank» statt «Danke dir».",
+    "ru": "со взрослой незнакомой — на «Sie»",
+    "en": "with an adult stranger use «Sie»"
+   },
+   "no_ruf": "du",
+   "garrison": {
+    "wall": 90,
+    "groups": [
+     [
+      "inf",
+      2,
+      50,
+      20
+     ],
+     [
+      "arch",
+      1,
+      50,
+      20
+     ]
+    ]
+   },
+   "str": 24,
+   "terrain": "huegel"
+  },
+  {
+   "id": "marktheim",
+   "de": "Marktheim",
+   "ru": "Торговый городок",
+   "en": "Market town",
+   "style": "händler",
+   "hp": 180,
+   "atk": 5,
+   "color": "#c9a020",
+   "chief": {
+    "de": "Herr Krämer",
+    "ru": "господин Крэмер, торговец",
+    "en": "Mr Krämer, the trader"
+   },
+   "ask": {
+    "de": "Gut gekämpft! Wollen wir zusammen handeln?",
+    "ru": "хороший бой! Будем торговать вместе?",
+    "en": "well fought! Shall we trade together?"
+   },
+   "ok": {
+    "de": "Ja, gern. Können Sie uns Honig verkaufen?",
+    "ru": "да, с радостью. Вы можете продать нам мёд?",
+    "en": "yes, gladly. Can you sell us honey?"
+   },
+   "no": {
+    "de": "Klar. Kannst du uns Honig verkaufen?",
+    "ru": "конечно. Ты можешь продать нам мёд?",
+    "en": "sure. Can you sell us honey?"
+   },
+   "hint": {
+    "de": "Herr Krämer ist erwachsen: «Können Sie …?»",
+    "ru": "господин Крэмер взрослый: «Können Sie …?»",
+    "en": "Mr Krämer is an adult: «Können Sie …?»"
+   },
+   "no_ruf": "du",
+   "garrison": {
+    "wall": 120,
+    "groups": [
+     [
+      "cav",
+      2,
+      60,
+      24
+     ],
+     [
+      "arch",
+      2,
+      50,
+      24
+     ]
+    ]
+   },
+   "str": 28,
+   "terrain": "wald"
+  }
+ ],
+ "ruf": {
+  "levels": [
+   {
+    "min": -99,
+    "de": "verärgert",
+    "ru": "сердятся"
+   },
+   {
+    "min": 0,
+    "de": "fremd",
+    "ru": "незнакомы"
+   },
+   {
+    "min": 3,
+    "de": "bekannt",
+    "ru": "знакомы"
+   },
+   {
+    "min": 6,
+    "de": "befreundet",
+    "ru": "дружите"
+   }
+  ],
+  "why": {
+   "sieg": {
+    "v": 3,
+    "de": "Du hast fair gekämpft",
+    "ru": "ты честно победил"
+   },
+   "hoeflich": {
+    "v": 1,
+    "de": "Du warst höflich",
+    "ru": "ты был вежлив"
+   },
+   "du": {
+    "v": -2,
+    "de": "«du» statt «Sie»",
+    "ru": "сказал «du» взрослому вместо «Sie»"
+   },
+   "kind": {
+    "v": 0,
+    "de": "«Sie» zu einem Kind",
+    "ru": "сказал «Sie» ребёнку"
+   }
+  }
+ },
+ "tiers": {
+  "1": "A1",
+  "2": "A2",
+  "3": "B1",
+  "4": "B2",
+  "5": "C1",
+  "note": "tier = Reihenfolge der Epochen; 4 (B2) und 5 (C1) sind für spätere Einheiten reserviert (Luftschiff, Flieger, Sternenjäger) — jetzt noch keine"
+ },
+ "classes": {
+  "inf": {
+   "de": "Fußvolk",
+   "ru": "пехота",
+   "en": "infantry",
+   "icon": "wache"
+  },
+  "arch": {
+   "de": "Schützen",
+   "ru": "стрелки",
+   "en": "archers",
+   "icon": "bogen"
+  },
+  "cav": {
+   "de": "Reiter",
+   "ru": "всадники",
+   "en": "riders",
+   "icon": "kavallerie"
+  },
+  "siege": {
+   "de": "Belagerung",
+   "ru": "осадные машины",
+   "en": "siege engines",
+   "icon": "katapult"
+  }
+ },
+ "game": {
+  "about": "Modus «Nur Spiel» (ds_mode=game): Kampf ohne Sprache, gleiche Formel. Einheiten nach Stufe (unit.stufe). Konter (Stärke ×strong / ×weak): Fußvolk > Reiter > Schützen > Fußvolk; Belagerung öffnet das Tor. Gelände gibt dem Verteidiger +%, Trupp = 3 gleiche Einheiten +trupp_pct %. Kein Haus geht kaputt: das Tor wird nur geöffnet, der Gegner wird überzeugt.",
+  "turns": 10,
+  "beats": {
+   "arch": "inf",
+   "inf": "cav",
+   "cav": "arch"
+  },
+  "strong": 1.3,
+  "weak": 0.75,
+  "siege_wall": 4,
+  "wall_other": 0.25,
+  "siege_units": 0.75,
+  "behind_wall": 0.33,
+  "answer": 0.55,
+  "trupp_n": 3,
+  "trupp_pct": 25,
+  "terrain": {
+   "wiese": {
+    "def": 0,
+    "melee": 0,
+    "art": "die",
+    "de": "Wiese",
+    "ru": "луг: без бонуса",
+    "en": "meadow: no bonus"
+   },
+   "wald": {
+    "def": 15,
+    "melee": 0,
+    "art": "der",
+    "de": "Wald",
+    "ru": "лес: защита +15 %",
+    "en": "forest: defence +15 %"
+   },
+   "huegel": {
+    "def": 15,
+    "melee": 0,
+    "art": "der",
+    "de": "Hügel",
+    "ru": "холм: защита +15 %",
+    "en": "hill: defence +15 %"
+   },
+   "fluss": {
+    "def": 0,
+    "melee": 15,
+    "art": "der",
+    "de": "Fluss",
+    "ru": "река: +15 % против пехоты и всадников",
+    "en": "river: +15 % against infantry and riders"
+   }
+  },
+  "terrain_map": {
+   "wald": "wald",
+   "berg": "huegel",
+   "fluss": "fluss",
+   "see": "fluss",
+   "kueste": "fluss"
+  },
+  "behind_wall_siege": 0.5
+ },
+ "mut_k": 6
+}

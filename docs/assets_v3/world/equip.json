@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "about": "Ausrüstung (помощник Equip, 25.11; tasks\\EPOCH_WAR.md §6 16:44). Читает proto/equip.js (window.Equip). Слоты Kopf/Körper/Waffe/Schild/Schmuck; эпохи A1/A2/B1 (как Eco.level: Max kid/teen/adult); редкости как loot.js. Бонус = rar.bonus % (3–10, как народы EPOCH_CODE_STUDY §4) к одному эффекту fx. Арт свой: look рисуется программно пиксель-артом (3 px) поверх листа hero_walk_*. Источники: сундук (chest_chance по редкости сундука), первый проход урока (Rewards.once), «Только игра» — Stufe (1 раз на ступень), бои и задания (game.*, кап caps_count.equipdrop). Дубль -> монеты rar.dup через Rewards.coins(kind 'equip', caps_day.equip). Д6 (CHECK_equip_2511): A1 — слова курса глав 1–8 (поле ch = глава), A2 — где есть, слова глав 9–16; глав A2/B1 в content ещё нет (PLAN_book этап 3) — остальное A2/B1 общая лексика, сверить при появлении глав. Награда за урок/Stufe/бой/задание берёт вещь, которой ещё нет; дубль -> монеты, только когда собран весь набор эпохи (Д2).",
+  "slots": [
+    {"id": "kopf", "de": "der Kopf", "ru": "голова", "en": "head"},
+    {"id": "koerper", "de": "der Körper", "ru": "тело", "en": "body"},
+    {"id": "waffe", "de": "die Waffe", "ru": "оружие", "en": "weapon"},
+    {"id": "schild", "de": "der Schild", "ru": "щит", "en": "shield"},
+    {"id": "schmuck", "de": "der Schmuck", "ru": "украшение", "en": "jewellery"}
+  ],
+  "rar": {
+    "h": {
+      "de": "häufig",
+      "ru": "обычный",
+      "en": "common",
+      "bonus": 3,
+      "dup": 2,
+      "col": "#7d6b52",
+      "mark": "●"
+    },
+    "s": {
+      "de": "selten",
+      "ru": "редкий",
+      "en": "rare",
+      "bonus": 5,
+      "dup": 3,
+      "col": "#b0701a",
+      "mark": "★"
+    },
+    "ss": {
+      "de": "sehr selten",
+      "ru": "очень редкий",
+      "en": "very rare",
+      "bonus": 7,
+      "dup": 5,
+      "col": "#8e4fc4",
+      "mark": "★★"
+    },
+    "l": {
+      "de": "legendär",
+      "ru": "легендарный",
+      "en": "legendary",
+      "bonus": 10,
+      "dup": 8,
+      "col": "#c98a00",
+      "mark": "★★★"
+    }
+  },
+  "fx": {
+    "garden": {
+      "de": "Garten",
+      "ru": "огород растёт быстрее",
+      "en": "garden grows faster"
+    },
+    "fish": {
+      "de": "Angeln",
+      "ru": "рыба клюёт быстрее",
+      "en": "fish bite sooner"
+    },
+    "restore": {
+      "de": "Restaurieren",
+      "ru": "реставрация быстрее",
+      "en": "restoring is faster"
+    },
+    "dungeon": {
+      "de": "Max im Kampf",
+      "ru": "Макс сильнее в бою",
+      "en": "Max is stronger in fights"
+    },
+    "kampf": {
+      "de": "Armee",
+      "ru": "армия сильнее",
+      "en": "the army is stronger"
+    }
+  },
+  "fx_cap": 0.15,
+  "chest_chance": {
+    "h": 0.15,
+    "s": 0.3,
+    "ss": 0.6,
+    "l": 1,
+    "boss_plus": 0.25
+  },
+  "lesson_table": [
+    60,
+    28,
+    10,
+    2
+  ],
+  "game": {
+    "fight_chance": 0.25,
+    "quest_chance": 0.35
+  },
+  "items": [
+    {"id": "brille", "slot": "kopf", "epoch": "A1", "rar": "h", "de": "die Brille", "ru": "очки", "en": "glasses", "fx": "restore", "look": {"t": "glasses", "c": "#3a2a20", "a": "#bfe3ff"}, "ch": 3},
+    {"id": "lampe", "slot": "kopf", "epoch": "A1", "rar": "ss", "de": "die Lampe", "ru": "лампа (на лоб)", "en": "lamp (on the head)", "fx": "dungeon", "look": {"t": "headlamp", "c": "#4a3a2e", "a": "#ffe066"}, "ch": 3},
+    {"id": "jacke", "slot": "koerper", "epoch": "A1", "rar": "h", "de": "die Jacke", "ru": "куртка", "en": "jacket", "fx": "garden", "look": {"t": "jacket", "c": "#3f8a6e", "a": "#f2e3b8"}, "ch": 3},
+    {"id": "rucksack", "slot": "koerper", "epoch": "A1", "rar": "s", "de": "der Rucksack", "ru": "рюкзак", "en": "backpack", "fx": "restore", "look": {"t": "backpack", "c": "#5a7a3a", "a": "#3a4e26"}, "ch": 3},
+    {"id": "bleistift", "slot": "waffe", "epoch": "A1", "rar": "h", "de": "der Bleistift", "ru": "карандаш", "en": "pencil", "fx": "dungeon", "look": {"t": "pencil", "c": "#f0c840", "a": "#e89aa0"}, "ch": 3},
+    {"id": "loeffel", "slot": "waffe", "epoch": "A1", "rar": "s", "de": "der Löffel", "ru": "ложка", "en": "spoon", "fx": "garden", "look": {"t": "spoon", "c": "#c8d0d8"}, "ch": 6},
+    {"id": "gabel", "slot": "waffe", "epoch": "A1", "rar": "ss", "de": "die Gabel", "ru": "вилка", "en": "fork", "fx": "dungeon", "look": {"t": "fork", "c": "#d8dde6"}, "ch": 6},
+    {"id": "teller", "slot": "schild", "epoch": "A1", "rar": "h", "de": "der Teller", "ru": "тарелка", "en": "plate", "fx": "dungeon", "look": {"t": "round", "c": "#f4f1e8", "a": "#6ca6d3"}, "ch": 3},
+    {"id": "heft", "slot": "schild", "epoch": "A1", "rar": "s", "de": "das Heft", "ru": "тетрадь", "en": "exercise book", "fx": "kampf", "look": {"t": "book", "c": "#3a7be0", "a": "#24508f"}, "ch": 1},
+    {"id": "tafel", "slot": "schild", "epoch": "A1", "rar": "ss", "de": "die Tafel", "ru": "школьная доска", "en": "blackboard", "fx": "kampf", "look": {"t": "board", "c": "#2f5a3a", "a": "#8a5a30"}, "ch": 3},
+    {"id": "uhr", "slot": "schmuck", "epoch": "A1", "rar": "h", "de": "die Uhr", "ru": "часы", "en": "watch", "fx": "fish", "look": {"t": "watch", "c": "#c0c4cc", "a": "#f4f1e8"}, "ch": 5},
+    {"id": "blume", "slot": "schmuck", "epoch": "A1", "rar": "s", "de": "die Blume", "ru": "цветок", "en": "flower", "fx": "garden", "look": {"t": "flower", "c": "#f0c840", "a": "#e24848"}, "ch": 6},
+    {"id": "foto", "slot": "schmuck", "epoch": "A1", "rar": "ss", "de": "das Foto", "ru": "фото в медальоне", "en": "photo in a locket", "fx": "fish", "look": {"t": "photo", "c": "#e0c070", "a": "#6ca6d3"}, "ch": 3},
+    {"id": "schluessel", "slot": "schmuck", "epoch": "A1", "rar": "l", "de": "der Schlüssel", "ru": "золотой ключ", "en": "golden key", "fx": "kampf", "look": {"t": "key", "c": "#f0c840", "a": "#f0c840"}, "ch": 3},
+    {"id": "muetze", "slot": "kopf", "epoch": "A2", "rar": "h", "de": "die Mütze", "ru": "шапка", "en": "cap", "fx": "garden", "look": {"t": "cap", "c": "#c94f3a", "a": "#f2e3b8"}, "ch": 10},
+    {"id": "hut", "slot": "kopf", "epoch": "A2", "rar": "s", "de": "der Hut", "ru": "шляпа", "en": "hat", "fx": "fish", "look": {"t": "hat", "feather": 1, "c": "#3a5a8a", "a": "#f2f2f2"}, "ch": 16},
+    {"id": "eisenhelm", "slot": "kopf", "epoch": "A2", "rar": "s", "de": "der Eisenhelm", "ru": "железный шлем", "en": "iron helmet", "fx": "dungeon", "look": {"t": "helm", "nose": 1, "c": "#9aa3ad", "a": "#5e6670"}},
+    {"id": "lederruestung", "slot": "koerper", "epoch": "A2", "rar": "h", "de": "die Lederrüstung", "ru": "кожаные доспехи", "en": "leather armour", "fx": "dungeon", "look": {"t": "leather", "c": "#8a5a30", "a": "#4a2e18"}},
+    {"id": "kettenhemd", "slot": "koerper", "epoch": "A2", "rar": "s", "de": "das Kettenhemd", "ru": "кольчуга", "en": "chain mail", "fx": "kampf", "look": {"t": "chain", "c": "#a7afb8", "a": "#6d7580"}},
+    {"id": "mantel", "slot": "koerper", "epoch": "A2", "rar": "ss", "de": "der Mantel", "ru": "плащ", "en": "cloak", "fx": "restore", "look": {"t": "cloak", "c": "#3f5f9a", "a": "#e0c070"}},
+    {"id": "stock", "slot": "waffe", "epoch": "A2", "rar": "h", "de": "der Stock", "ru": "посох", "en": "walking stick", "fx": "restore", "look": {"t": "stick", "c": "#8a5a30", "a": "#5e3a1e"}, "ch": 11},
+    {"id": "speer", "slot": "waffe", "epoch": "A2", "rar": "s", "de": "der Speer", "ru": "копьё", "en": "spear", "fx": "fish", "look": {"t": "spear", "c": "#8a5a30", "a": "#d8dde6"}},
+    {"id": "schwert", "slot": "waffe", "epoch": "A2", "rar": "ss", "de": "das Schwert", "ru": "меч", "en": "sword", "fx": "kampf", "look": {"t": "sword", "len": 6, "c": "#d8dde6", "a": "#c9a03a"}},
+    {"id": "buch", "slot": "schild", "epoch": "A2", "rar": "h", "de": "das Buch", "ru": "книга", "en": "book", "fx": "dungeon", "look": {"t": "book", "c": "#b5523f", "a": "#6e2e22"}, "ch": 11},
+    {"id": "wappenschild", "slot": "schild", "epoch": "A2", "rar": "s", "de": "der Wappenschild", "ru": "щит с гербом", "en": "crest shield", "fx": "kampf", "look": {"t": "kite", "c": "#3a7be0", "a": "#f0c840"}},
+    {"id": "drachenschild", "slot": "schild", "epoch": "A2", "rar": "l", "de": "der Drachenschild", "ru": "драконий щит", "en": "dragon shield", "fx": "kampf", "look": {"t": "kite", "emblem": "drache", "c": "#b03a2e", "a": "#f0c840"}},
+    {"id": "kette", "slot": "schmuck", "epoch": "A2", "rar": "h", "de": "die Kette", "ru": "цепочка", "en": "chain", "fx": "garden", "look": {"t": "necklace", "c": "#c0c4cc", "a": "#c0c4cc"}, "ch": 11},
+    {"id": "ring", "slot": "schmuck", "epoch": "A2", "rar": "s", "de": "der Ring", "ru": "кольцо", "en": "ring", "fx": "fish", "look": {"t": "ring", "c": "#e0c070", "a": "#6ca6d3"}, "ch": 16},
+    {"id": "herz", "slot": "schmuck", "epoch": "A2", "rar": "ss", "de": "das Herz", "ru": "сердце-кулон", "en": "heart pendant", "fx": "restore", "look": {"t": "heart", "c": "#c0c4cc", "a": "#e24848"}, "ch": 11},
+    {"id": "strohhut", "slot": "kopf", "epoch": "B1", "rar": "h", "de": "der Strohhut", "ru": "соломенная шляпа", "en": "straw hat", "fx": "garden", "look": {"t": "hat", "wide": 1, "c": "#e8c868", "a": "#b5523f"}},
+    {"id": "ritterhelm", "slot": "kopf", "epoch": "B1", "rar": "s", "de": "der Ritterhelm", "ru": "рыцарский шлем", "en": "knight's helmet", "fx": "kampf", "look": {"t": "knight", "c": "#b8c0c8", "a": "#5e6670"}},
+    {"id": "fluegelhelm", "slot": "kopf", "epoch": "B1", "rar": "ss", "de": "der Flügelhelm", "ru": "крылатый шлем", "en": "winged helmet", "fx": "dungeon", "look": {"t": "helm", "wing": 1, "c": "#c0c8d0", "a": "#7d8790"}},
+    {"id": "krone", "slot": "kopf", "epoch": "B1", "rar": "l", "de": "die Krone", "ru": "корона", "en": "crown", "fx": "kampf", "look": {"t": "crown", "c": "#f0c840", "a": "#e24848"}},
+    {"id": "brustpanzer", "slot": "koerper", "epoch": "B1", "rar": "h", "de": "der Brustpanzer", "ru": "кираса", "en": "breastplate", "fx": "dungeon", "look": {"t": "plate", "c": "#b8c0c8", "a": "#7d8790"}},
+    {"id": "plattenruestung", "slot": "koerper", "epoch": "B1", "rar": "s", "de": "die Plattenrüstung", "ru": "латы", "en": "plate armour", "fx": "kampf", "look": {"t": "plate", "pauldron": 1, "c": "#c8d0d8", "a": "#c9a03a"}},
+    {"id": "reisemantel", "slot": "koerper", "epoch": "B1", "rar": "ss", "de": "der Reisemantel", "ru": "дорожный плащ", "en": "travelling cloak", "fx": "restore", "look": {"t": "cloak", "c": "#6a4f2e", "a": "#c9a03a"}},
+    {"id": "streitkolben", "slot": "waffe", "epoch": "B1", "rar": "h", "de": "der Streitkolben", "ru": "булава", "en": "mace", "fx": "dungeon", "look": {"t": "mace", "c": "#8a5a30", "a": "#9aa3ad"}},
+    {"id": "langschwert", "slot": "waffe", "epoch": "B1", "rar": "s", "de": "das Langschwert", "ru": "длинный меч", "en": "longsword", "fx": "kampf", "look": {"t": "sword", "len": 8, "c": "#e6eaf0", "a": "#c9a03a"}},
+    {"id": "zauberstab", "slot": "waffe", "epoch": "B1", "rar": "ss", "de": "der Zauberstab", "ru": "волшебный посох", "en": "magic staff", "fx": "garden", "look": {"t": "staff", "c": "#6e4422", "a": "#6ad06a"}},
+    {"id": "turmschild", "slot": "schild", "epoch": "B1", "rar": "h", "de": "der Turmschild", "ru": "башенный щит", "en": "tower shield", "fx": "kampf", "look": {"t": "tower", "c": "#7d8790", "a": "#c9a03a"}},
+    {"id": "spiegelschild", "slot": "schild", "epoch": "B1", "rar": "s", "de": "der Spiegelschild", "ru": "зеркальный щит", "en": "mirror shield", "fx": "dungeon", "look": {"t": "round", "mirror": 1, "c": "#dfe6ee", "a": "#8fb8e0"}},
+    {"id": "goldkette", "slot": "schmuck", "epoch": "B1", "rar": "h", "de": "die Goldkette", "ru": "золотая цепь", "en": "gold chain", "fx": "restore", "look": {"t": "necklace", "c": "#f0c840", "a": "#f0c840"}},
+    {"id": "siegelring", "slot": "schmuck", "epoch": "B1", "rar": "s", "de": "der Siegelring", "ru": "перстень-печатка", "en": "signet ring", "fx": "kampf", "look": {"t": "ring", "c": "#f0c840", "a": "#b03a2e"}},
+    {"id": "medaillon", "slot": "schmuck", "epoch": "B1", "rar": "ss", "de": "das Medaillon", "ru": "медальон", "en": "locket", "fx": "fish", "look": {"t": "amulet", "c": "#f0c840", "a": "#8e4fc4"}}
+  ]
+}

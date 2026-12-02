@@ -120,6 +120,7 @@
     }
     const bon = Object.entries(v.bonus).map(([eid, bid]) => { const e = EP(eid), b = e && (e.bonus || []).find(x => x.id === bid); return b ? `<div class="tx">${eid}: ${A(b.art, b.de)} — ${b.txt_de}<span class="ru">${b.txt}</span></div>` : ''; }).join('');
     if (bon) h += `<div class="stat"><b>Bonus der Epoche</b><span class="ru">выбранные бонусы эпох</span></div>${bon}`;
+    if (window.EpochBuild && EpochBuild.on && EpochBuild.html) { try { h += EpochBuild.html(); } catch (e) { console.warn('EpochBuild html', e); } }   // M5: дома и их потребности
     EJ.epochs.filter(e => e.gate && v.seen[e.id] && !v.bonus[e.id] && (e.bonus || []).length).forEach(e => {   // праздник прерван (перезагрузка) — выбор не потерян
       h += `<div class="sk next"><div class="info"><div class="nm">Bonus: ${A('', e.de)}<span class="ru">бонус эпохи ещё не выбран</span></div></div><button class="ui ui-btn" data-ep-pick="${e.id}">Wählen<span class="ru">выбрать</span></button></div>`;
     });
@@ -181,18 +182,22 @@
   const COLS = [0x3a7be0, 0xe24848, 0x2f9a4f, 0xffd23f];
   const snap3 = x => Math.round(x / 3) * 3;
   const yard = () => { try { const s = window.game && game.scene.getScene('Yard'); return s && s.sys.isActive() && s.cache.json.get('town') ? s : null; } catch (e) { return null; } };
-  function targets(sc) {
+  function targets(sc, all) {
     const T = sc.cache.json.get('town') || {}, out = [];
     Object.entries(T.buildings || {}).forEach(([k, b]) => out.push({ key: k, box: b.box }));
     (T.plots || []).forEach(p => { try { if (window.plotStage && plotStage(p) === 3 && ['uhrturm', 'cafe', 'supermarkt'].includes(p.key)) out.push({ key: p.key, box: p.box }); } catch (e) {} });
+    // M5 (Epoch-5): в катсцене ещё Elternhaus и жилые дома (epoch_build.js) — флажки над ними не вешаем (их «роскошь» рисует epoch_build)
+    if (all && window.EpochBuild && EpochBuild.on) { const ex = EpochBuild.targets(sc); out.splice(0, 0, ...ex.filter(t => t.key === 'eltern')); out.push(...ex.filter(t => t.key !== 'eltern')); }
     return out;
   }
   function pennants(sc, t) {                                       // гирлянда флажков над домом: верёвка с провисом, флажки 5 рядов по 3 px (пиксель ×3)
     if (sc.__epFlags && sc.__epFlags[t.key]) return sc.__epFlags[t.key];
+    // Выпуск 30.11 Д3: дом перерисован epoch_build (A2/B1) — гирлянда по карнизу нового вида (EpochBuild.flagLine), не по контуру A1 (висела в воздухе / поперёк окон)
+    let ln = null; try { if (window.EpochBuild && EpochBuild.on && EpochBuild.flagLine && EpochBuild.has(t.key)) ln = EpochBuild.flagLine(sc, t.key); } catch (e) {}
     // рисуется один раз в текстуру (Graphics перерисовывал бы ~150 прямоугольников каждый кадр — замер FPS CPU 4x), на сцене — одна картинка
-    const [x0, y0, x1] = t.box, a = snap3(x0 + 18), b = snap3(x1 - 18), y = snap3(y0 + 21), W = b - a + 3, H = 18 + 3 + 15 + 3, key = 'ep_flags_' + W;
+    const [x0, y0, x1] = t.box, SAG = ln ? ln[3] : 18, a = snap3(ln ? ln[0] : x0 + 18), b = snap3(ln ? ln[1] : x1 - 18), y = snap3(ln ? ln[2] : y0 + 21), W = b - a + 3, H = SAG + 3 + 15 + 3, key = 'ep_flags_' + W + (SAG !== 18 ? '_' + SAG : '');
     if (!sc.textures.exists(key)) {
-      const g = sc.make.graphics({ x: 0, y: 0, add: false }), sag = x => snap3(Math.sin(Math.PI * x / Math.max(1, W - 3)) * 18);
+      const g = sc.make.graphics({ x: 0, y: 0, add: false }), sag = x => snap3(Math.sin(Math.PI * x / Math.max(1, W - 3)) * SAG);
       g.fillStyle(0x3b2314, 1); for (let x = 0; x < W; x += 3) g.fillRect(x, sag(x), 3, 3);
       const n = Math.max(3, Math.floor((W - 3) / 27));
       for (let i = 0; i < n; i++) {
@@ -205,6 +210,11 @@
     (sc.__epFlags = sc.__epFlags || {})[t.key] = img; return img;
   }
   function decorate(sc) { if (epIdx(cur().id) < 1) return 0; targets(sc).forEach(t => pennants(sc, t)); return Object.keys(sc.__epFlags || {}).length; }
+  function redecorate(sc, key) {                                   // Выпуск 30.11 Д3: epoch_build сменил вид дома -> гирлянда заново по новому карнизу
+    if (!sc || !sc.sys || !sc.sys.isActive()) return null; const F = sc.__epFlags, old = F && F[key];
+    if (old) { old.destroy(); delete F[key]; }
+    if (!old && epIdx(cur().id) < 1) return null; const t = targets(sc).find(x => x.key === key); return t ? pennants(sc, t) : null;
+  }
   function dust(sc, x, y) {                                        // пыльное облачко: 14 квадратиков 6 px, 4 кадра (Stepped)
     for (let k = 0; k < 14; k++) {
       const r = sc.add.rectangle(snap3(x + (Math.random() - 0.5) * 60), snap3(y + (Math.random() - 0.5) * 24), 6, 6, k % 3 ? 0xd9c7a0 : 0xb89b6a).setDepth(5995);
@@ -214,7 +224,8 @@
   }
   const shot = () => new Promise(res => { try { game.renderer.snapshot(img => res(img && img.src || ''), 'image/jpeg', 0.7); } catch (e) { res(''); } });
   const center = t => [(t.box[0] + t.box[2]) / 2, (t.box[1] + t.box[3]) / 2];
-  const roof = t => [(t.box[0] + t.box[2]) / 2, t.box[1] + 90];       // кадр «vorher | nachher»: гирлянда в середине (миниатюра режет края)
+  const roof = t => (window.EpochBuild && EpochBuild.on && EpochBuild.has(t.key)) ? center(t)   // Выпуск 30.11 Д3: дом перерисовывается — в кадре фасад с вывеской, не одна крыша
+    : [(t.box[0] + t.box[2]) / 2, t.box[1] + 90];                    // кадр «vorher | nachher»: гирлянда в середине (миниатюра режет края)
   let playing = false, abort = null;
   function panTo(sc, x, y, ms) {
     return new Promise(res => {
@@ -258,7 +269,7 @@
   async function play(sc, force) {
     await ready; sc = sc || yard(); if (!sc || playing) return false;
     const ep = force ? (EP(force) || next()) : pending(); if (!ep) return false;
-    playing = true; sc.busy = true; const prevFocus = sc.camFocus, o = overlay(ep), T = targets(sc);
+    playing = true; sc.busy = true; const prevFocus = sc.camFocus, o = overlay(ep), T = targets(sc, true), EB = window.EpochBuild && EpochBuild.on ? EpochBuild : null;
     const hide = ['bag', 'bFurn', 'bMap', 'cbHero', 'bMentor']; const was = {}; hide.forEach(k => { const e = document.getElementById(k); if (e) { was[k] = e.style.display; e.style.display = 'none'; } });
     let skipped = false; abort = () => { skipped = true; };
     const main = T.find(t => t.key === 'gildenhaus') || T[0];
@@ -267,16 +278,23 @@
       if (main) { await panTo(sc, ...roof(main), 0); await wait(sc, 120); before = await shot(); }
       const v = load(); v.seen[ep.id] = Date.now(); save(v);              // эпоха открыта (флажки = cur() >= A2); бонус — выбор в карточке
       if (!less()) {
-        for (const t of T) {
+        // M5: соседние дома (≤ 560 px) — одна остановка камеры, стройка у них идёт одновременно (катсцена ≤ 15 с, epoch_check)
+        const G = []; T.forEach(t => { const g = G[G.length - 1], c = center(t); if (g && Math.hypot(c[0] - g.c[0], c[1] - g.c[1]) <= 560) g.t.push(t); else G.push({ c, t: [t] }); });
+        for (const g of G) {
           if (skipped) break;
-          await panTo(sc, ...center(t), 650); if (skipped) break;
-          const [cx] = center(t); dust(sc, cx, t.box[1] + 30); pennants(sc, t); if (window.speakDE && t === main) speakDE('Neue Epoche!');
-          await wait(sc, 420);
+          const cx = g.t.reduce((s, t) => s + center(t)[0], 0) / g.t.length, cy = g.t.reduce((s, t) => s + center(t)[1], 0) / g.t.length;
+          await panTo(sc, cx, cy, 600); if (skipped) break;
+          if (window.speakDE && g.t.includes(main)) speakDE('Neue Epoche!');
+          await Promise.all(g.t.map(t => (EB && EB.has(t.key) ? EB.morph(sc, t.key, () => skipped)   // леса -> пыль -> «было -> стало» -> леса уходят
+            : (dust(sc, center(t)[0], t.box[1] + 30), wait(sc, 420)))));
+          if (skipped) break;
+          g.t.forEach(t => { if (!/^(eltern|haus\d)$/.test(t.key)) pennants(sc, t); });
         }
       }
+      if (EB) EB.refresh(sc);                                          // пропуск / «меньше анимации»: все дома сразу в новом виде
       decorate(sc);
       if (main) { await panTo(sc, ...roof(main), skipped || less() ? 0 : 500); await wait(sc, 150); after = await shot(); }
-    } catch (e) { console.warn('Epoch play', e); decorate(sc); }
+    } catch (e) { console.warn('Epoch play', e); if (EB) EB.refresh(sc); decorate(sc); }
     abort = null; o.style.display = 'none';
     card(sc, ep, before, after, () => {
       hide.forEach(k => { const e = document.getElementById(k); if (e && was[k] !== undefined) e.style.display = was[k]; });
@@ -316,6 +334,6 @@
     y.events.on('create', () => onYard(y)); if (y.sys.isActive()) onYard(y);
   })();
   function stats() { const sc = yard(); return { cur: cur().id, next: (next() || {}).id || null, pending: (pending() || {}).id || null, playing, flags: sc ? Object.keys(sc.__epFlags || {}).length : 0, reach: reach(), restored: restored(), words: words(), state: load() }; }
-  window.Epoch = { on: true, ready, cur, next, gate, items: () => EJ.grammar, item, view: id => { const it = item(id); return it ? view(it) : null; }, checks, start, tick, fx, choose, play, stats, html,
+  window.Epoch = { on: true, ready, cur, next, gate, items: () => EJ.grammar, item, view: id => { const it = item(id); return it ? view(it) : null; }, checks, start, tick, fx, choose, play, stats, html, redecorate,
     _play: (id) => play(yard(), id || true), _finishNow() { const v = load(); if (v.gr.active) { v.gr.active.end = now() - 1; save(v); } return tick(); }, _reset() { localStorage.removeItem(KEY); ST = null; FX = {}; } };
 })();

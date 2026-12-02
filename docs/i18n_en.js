@@ -319,7 +319,7 @@ window.DS_EN = {
 "Спасибо — следующий урок будет таким же по объёму.": "Thanks: the next lesson will be the same size.",
 "Тот же тест, вопросы вперемешку —": "Same test, questions shuffled:",
 ". Напоминание появится на главном экране.": ". A reminder will appear on the home screen.",
-"Пройди мини-тест — проверка назначится сама.": "Take the mini test: the check will be scheduled automatically.",
+"Пройди мини-тест — проверка назначится сама.": "Take the mini test — the check will be scheduled automatically.",
 "Так видно, что осталось в памяти, а что нужно повторить.": "This shows what stayed in memory and what needs review.",
 "К курсу": "For the course",
 "🏗️ Постройка главы готова.": "🏗️ The chapter building is finished.",
@@ -529,7 +529,7 @@ window.DS_EN = {
 "молоко": "milk",
 "кофе": "coffee",
 "газета": "newspaper",
-"квартира": "apartment",
+"квартира": "flat",
 "девочка": "girl",
 "сад": "garden",
 "ребёнок": "child",
@@ -1055,6 +1055,125 @@ window.DS_EN = {
 "▶ Показать гифку": "▶ Show GIF",
 "Почему:": "Why:",
 "нажми, чтобы закрыть": "tap to close",
+"Неверно": "Wrong",
+"Частая ошибка": "Common mistake",
+"Напиши здесь": "Type here",
+"буквы": "letters",
+"Найди пары: слово — перевод.": "Match the pairs: word — translation.",
+"Что ответишь?": "What do you answer?",
+"Собери всё предложение (есть лишние плитки).": "Build the whole sentence (there are extra tiles).",
+"Скажи по-немецки вслух": "Say it in German out loud",
+"Послушай и запиши всё предложение.": "Listen and write the whole sentence.",
+"Собери всё предложение.": "Build the whole sentence.",
+"Напиши всё предложение": "Write the whole sentence",
+"Напиши по-немецки.": "Write it in German.",
+"Впиши слово": "Fill in the word",
+"Закончить сценку": "Finish the scene",
+"слушаю": "listening",
+"пусто": "empty",
+"ИИ не ответил за 15 с — продолжаем по готовому сценарию (без ИИ).": "The AI did not answer within 15 s — continuing with the ready-made script (no AI).",
+"ИИ недоступен — продолжаем по готовому сценарию (без ИИ).": "AI unavailable — continuing with the ready-made script (no AI).",
+"Можно так:": "You could say:",
+"Разбор": "Review",
+"Разбор сценки": "Scene review",
+"Ошибок не найдено.": "No mistakes found.",
+"Без ИИ эта сценка недоступна — в данных нет сценария.": "Without AI this scene is unavailable — there is no script for it.",
+"Свиток": "Scroll",
+"Тест урока": "Lesson test",
+"Повтор прошлого": "Review",
+"Правило": "Rule",
+"Объяснение": "Explanation",
+"Читаем": "Reading",
+"Слушаем": "Listening",
+"Диалог": "Dialogue",
+"Разговор с ИИ": "Talk with AI",
+"Тренировка с подсказкой": "Practice with hints",
+"Сам, без подсказки": "On your own, no hints",
+"Повтор: послушай. Что это значит?": "Review: listen. What does it mean?",
+"мн. ч. нет": "no plural",
+"Правило:": "Rule:",
+"порядок слов: слова верные, но стоят не на своих местах (действие — вагон №2)": "word order: right words in the wrong places (the verb is in slot 2)",
+"Проверь себя →": "Check yourself →",
+"Разложи слова урока по меткам.": "Sort the lesson words by label.",
+"Собери сам: задания": "Build it yourself: tasks",
+"Впиши, собери, объясни — «почему так» после каждого ответа.": "Fill in, build, explain — “why” after every answer.",
+"Повтор прошлого урока": "Review of the last lesson",
+"Пример": "Example",
+"Нажми 🔊 — слово и пример.": "Tap 🔊 — word and example.",
+"А по-русски": "Compared with Russian",
+"Весь текст": "Whole text",
+"Подсвечены слова урока — нажми на слово. «RU» — перевод предложения.": "Lesson words are highlighted — tap a word. “RU” — sentence translation.",
+"Вопросы к тексту →": "Questions on the text →",
+"Видео урока": "Lesson video",
+"Посмотри ролик. «Дальше» откроется, когда просмотрено ≥ 80 %.": "Watch the video. “Next” unlocks after ≥ 80 % has been watched.",
+"Видео просмотрено →": "Video watched →",
+"Видео не открывается — посмотрю позже": "The video won't open — I'll watch it later",
+"Просмотрено": "Watched",
+"Уже просмотрено раньше — можно пересмотреть.": "Already watched — you can watch it again.",
+"Вопросы по видео": "Questions on the video",
+"Нужен интернет — ролики не хранятся в телефоне. Посмотри позже: урок отметит «видео не просмотрено».": "Internet needed — videos are not stored on the phone. Watch later: the lesson will mark “video not watched”.",
+"Смотреть": "Watch",
+"Скажи вслух": "Say it out loud",
+"Микрофон или «Сказал — показать ответ».": "Microphone or “Said it — show the answer”.",
+"Поговори по сцене урока": "Talk through the lesson scene",
+"Видео урока не просмотрено.": "Lesson video not watched.",
+"Урок засчитан без видео — вернись, когда будет интернет.": "The lesson counts without the video — come back when you are online.",
+"Смотреть видео": "Watch video",
+"Шпаргалка урока": "Lesson cheat sheet",
+"В Блокнот": "To notebook",
+"сохранено (и скопировано)": "saved (and copied)",
+"Реплики собеседника звучат сами. Свои — напиши или скажи.": "The other person's lines play automatically. Write or say your own.",
+"Задания по сцене →": "Scene tasks →",
+"Твоя реплика:": "Your line:",
+"Сыграй роль": "Play the role",
+"Сразу к заданиям →": "Straight to the tasks →",
+"к заданиям →": "to the tasks →",
+"Всё верно (почти: см. подсказку).": "All correct (almost: see the hint).",
+"Всё верно.": "All correct.",
+"новая фраза по тому же правилу": "new phrase, same rule",
+"повтор": "review",
+"Новый": "New",
+"Обновлён": "Updated",
+"пропущено": "missing",
+"лишнее": "extra",
+"Правильно": "Correct",
+"почти верно — см. подсказку": "almost right — see the hint",
+"пишется": "is spelled",
+"с умлаутом": "with an umlaut",
+"со своим именем — тоже верно": "with your own name — also correct",
+"Одно — и много. Как будет мн. ч.?": "One — and many. What is the plural?",
+"мн. ч.": "pl.",
+"Впиши пропущенные буквы.": "Fill in the missing letters.",
+"Перевод верный?": "Is the translation correct?",
+"Житель": "Resident",
+"Собери фразу.": "Build the phrase.",
+"Расставь реплики по порядку.": "Put the lines in order.",
+"Напиши по-немецки всё предложение": "Write the whole sentence in German",
+"Медленно": "Slowly",
+"Напиши по-немецки": "Write in German",
+"Я услышал": "I heard",
+"Да": "Yes",
+"ИИ играет": "AI plays",
+"ты": "you",
+"Ты": "You",
+"Используй": "Use",
+"Подсказки": "Hints",
+"ИИ на ПК — отвечает по-немецки, коротко.": "AI on the PC — answers in German, briefly.",
+"Без ИИ (публичная версия): сценка по готовому сценарию.": "No AI (public version): the scene follows a ready-made script.",
+"ПК с ИИ не отвечает — сценка по готовому сценарию (без ИИ).": "The AI PC is not responding — the scene follows a ready-made script (no AI).",
+"Ответь по-немецки": "Answer in German",
+"Твоя реплика": "Your line",
+"Цель достигнута": "Goal reached",
+"Цель пока не достигнута": "Goal not reached yet",
+"(без ИИ — по сценарию)": "(no AI — scripted)",
+"Слова урока": "Lesson words",
+"Следующая сценка": "Next scene",
+"Следующая сценка →": "Next scene →",
+"как читать": "how to read",
+"Ролик не воспроизводится.": "The video does not play.",
+"подробнее о теме": "more on this topic",
+"на немецком": "in German",
+"по-русски": "in Russian",
 "находка": "find",
 "верно — в альбоме отмечено ✓": "correct: marked in the album ✓",
 "почти — находка всё равно твоя, слово ушло в «Повтор»": "almost: the find is still yours, the word went to Review",
@@ -1178,7 +1297,6 @@ window.DS_EN = {
 "верных → ×2": "correct → ×2",
 "сбежать": "flee",
 "уроки": "lessons",
-"повтор": "review",
 "слушать": "listen",
 "причал": "pier",
 "пляж": "beach",
@@ -2880,6 +2998,23 @@ window.DS_EN = {
 "где? куда? — эпоха A2": "where? where to? - epoch A2",
 "очень вежливо — эпоха B1": "very polite - epoch B1",
 "дом строится — эпоха B1": "the house is being built - epoch B1",
+"дом растёт, когда закрыты его темы-потребности (главы); «роскошь» — только украшения": "a house grows when its topic needs (chapters) are done; \"luxury\" only adds decoration",
+"всё построено": "everything is built",
+"жилой дом": "house",
+"семья, жильё": "family, home",
+"еда и напитки": "food and drink",
+"знакомства, новичок": "meeting people, new here",
+"неделя, праздники": "the week, holidays",
+"в пути": "on the way",
+"жизнь в городе": "city life",
+"покупки и торговля": "shopping and trade",
+"учреждения и бланки": "offices and forms",
+"культура и история": "culture and history",
+"соседи": "neighbours",
+"путешествия": "travel",
+"дома выросли": "the houses have grown",
+"Штилльбах теперь городок: дома перестроены — каменный цоколь, черепица, фахверк, фонари.": "Stillbach is a small town now: the houses are rebuilt with stone plinths, tiled roofs, half-timbering and lanterns.",
+"Штилльбах теперь город: кирпич, балконы, уличные фонари, мостовая.": "Stillbach is a town now: brick, balconies, street lamps and cobblestones.",
 "уличный рынок": "street market",
 "фрау Бергер, продавщица на рынке": "Frau Berger, the market seller",
 "список выполнен — дальше можно покупать для практики (без монет)": "the list is done — you can keep buying for practice (no coins)",
@@ -2942,7 +3077,141 @@ window.DS_EN = {
 "ты был вежлив (Sie, bitte)": "you were polite (Sie, bitte)",
 "ты сделал мамины покупки": "you did Mum's shopping",
 "сказал «du» взрослой вместо «Sie»": "said «du» to an adult instead of «Sie»",
-"груша": "pear"
+"груша": "pear",
+"казарма": "barracks",
+"казарма: твой отряд — до 6 воинов": "barracks: your squad - up to 6 fighters",
+"твой отряд и его смелость; нажми на воина, чтобы отпустить (монеты вернутся)": "your squad and its courage; tap a fighter to let them go (the coins come back)",
+"первый бесплатно": "the first one is free",
+"нанять": "recruit",
+"сначала найми стражника": "first recruit a guard",
+"бой открывается с главы 6": "fights open from chapter 6",
+"вы уже союзники": "you are already allies",
+"попробуй завтра — ничего не потеряно": "try again tomorrow - nothing is lost",
+"отряд полный": "the squad is full",
+"позже, в новой эпохе": "later, in a new epoch",
+"такой цели нет": "there is no such target",
+"соседи: победа = союз, а не разрушение": "neighbours: a win = an alliance, not destruction",
+"награда сегодня уже была — играть можно для практики": "today's reward is already taken - you can still play for practice",
+"награда за победу — раз в день": "a reward for a win - once a day",
+"союзники": "allies",
+"сопротивление": "resistance",
+"в бой": "to battle",
+"слово выучено твёрдо — сильный удар": "the word is learned firmly - a strong strike",
+"слово ещё учится — удар средний": "the word is still being learned - a medium strike",
+"новое слово — удар слабее; повторяй, и отряд станет сильнее": "a new word - a weaker strike; review it and the squad gets stronger",
+"смелость отряда": "courage of the squad",
+"сопротивление соседа": "resistance of the neighbour",
+"ошибка — ход соседа; слово в «Повторе»": "a mistake - the neighbour's turn; the word goes to «Review»",
+"ошибка — ход соседа": "a mistake - the neighbour's turn",
+"сдаться — ничего не потеряешь": "give up - you lose nothing",
+"победа! Соседи убеждены — теперь вы союзники": "victory! The neighbours are convinced - now you are allies",
+"что ответишь?": "what do you answer?",
+"награда за сегодня": "today's reward",
+"хорошая тренировка (без награды)": "good practice (no reward)",
+"время вышло": "time is up",
+"отряду нужен отдых": "the squad needs a rest",
+"ничего не потеряно — ещё раз?": "nothing is lost - once more?",
+"ничего не потеряно: монеты, отряд и опыт остались. Попробуй завтра снова": "nothing is lost: coins, squad and XP stay. Try again tomorrow",
+"верно и ошибки": "right answers and mistakes",
+"в казарму": "to the barracks",
+"регион континента": "continent region",
+"союзные регионы континента": "allied regions of the continent",
+"бой открывается со Stufe 5": "fights open from Stufe 5",
+"позже: нужна Stufe героя повыше": "later: the hero's Stufe must be higher",
+"раунд боя": "round of the fight",
+"раунды боя": "rounds of the fight",
+"выбери цель: стрелки сильнее пехоты, пехота — всадников, всадники — стрелков; осадные машины открывают ворота": "pick a target: archers beat infantry, infantry beats riders, riders beat archers; siege engines open the gate",
+"ворота: за ними соседи защищены втрое": "the gate: behind it the neighbours are three times as safe",
+"ворота открыты": "the gate is open",
+"сильный удар: правильный контр-юнит": "a strong strike: the right counter unit",
+"удар; ответ соседей": "a strike; the neighbours' answer",
+"отступить — ничего не потеряешь": "retreat - you lose nothing",
+"отступление": "retreat",
+"ничего не потеряно — можно попробовать снова сразу": "nothing is lost - you can try again right away",
+"сила = точность ответов + насколько твёрдо выучены слова отряда": "strength = accuracy of the answers + how firmly the words of the squad are learned",
+"отряд из 3 одинаковых воинов: +25 % к силе": "a squad of 3 equal fighters: +25 % strength",
+"возьми 3 одинаковых воина — отряд получит +25 % к силе": "take 3 equal fighters - the squad gets +25 % strength",
+"контры до боя: пехота сильнее всадников, всадники — стрелков, стрелки — пехоты; 3 одинаковых воина = +25 % к силе": "counters before the fight: infantry beats riders, riders beat archers, archers beat infantry; 3 equal fighters = +25 % strength",
+"стражник": "guard",
+"стражник охраняет деревню": "the guard watches over the village",
+"приходить": "to come",
+"идти": "to go",
+"жить (где-то)": "to live (somewhere)",
+"лучник": "archer",
+"лучник попадает издалека": "the archer hits from far away",
+"пить": "to drink",
+"есть (кушать)": "to eat",
+"рыцарь": "knight",
+"рыцарь сильный и смелый": "the knight is strong and brave",
+"иметь": "to have",
+"спать": "to sleep",
+"катапульта": "catapult",
+"катапульта бросает цветы через стену": "the catapult throws flowers over the wall",
+"играть": "to play",
+"видеть, смотреть": "to see",
+"пушка": "cannon",
+"пушка стреляет конфетти": "the cannon shoots confetti",
+"путь (на вокзале)": "platform track",
+"жар": "fever",
+"ехать": "to drive, to go",
+"брать": "to take",
+"помогать": "to help",
+"конница": "cavalry",
+"конница скачет быстро": "the cavalry rides fast",
+"работать": "to work",
+"знать": "to know",
+"пехота": "infantry",
+"стрелки": "archers",
+"всадники": "riders",
+"осадные машины": "siege engines",
+"луг: без бонуса": "meadow: no bonus",
+"лес: защита +15 %": "forest: defence +15 %",
+"холм: защита +15 %": "hill: defence +15 %",
+"река: +15 % против пехоты и всадников": "river: +15 % against infantry and riders",
+"соломенное чучело (тренировка)": "straw dummy (practice)",
+"Озёрная деревня": "Lake village",
+"Лена, староста-девочка": "Lena, the girl in charge",
+"ты победил! Давай дружить?": "you won! Shall we be friends?",
+"да, с радостью! Спасибо тебе, Лена!": "yes, gladly! Thank you, Lena!",
+"да. Большое спасибо, госпожа Лена!": "yes. Thank you very much, Mrs Lena!",
+"Лена — ребёнок: детям говорят «du»": "Lena is a child: say «du» to children",
+"Горная деревня": "Mountain village",
+"госпожа Граф, бургомистр": "Mrs Graf, the mayor",
+"ты победил. Давай дружить?": "you won. Shall we be friends?",
+"да, с радостью. Большое спасибо, госпожа Граф!": "yes, gladly. Thank you very much, Mrs Graf!",
+"да, конечно. Спасибо тебе!": "sure. Thanks to you!",
+"со взрослой незнакомой — на «Sie»": "with an adult stranger use «Sie»",
+"Торговый городок": "Market town",
+"господин Крэмер, торговец": "Mr Krämer, the trader",
+"хороший бой! Будем торговать вместе?": "well fought! Shall we trade together?",
+"да, с радостью. Вы можете продать нам мёд?": "yes, gladly. Can you sell us honey?",
+"конечно. Ты можешь продать нам мёд?": "sure. Can you sell us honey?",
+"господин Крэмер взрослый: «Können Sie …?»": "Mr Krämer is an adult: «Können Sie …?»",
+"сердятся": "annoyed",
+"ты честно победил": "you won fairly",
+"ты был вежлив": "you were polite",
+"сказал «du» взрослому вместо «Sie»": "you said «du» to an adult instead of «Sie»",
+"сказал «Sie» ребёнку": "you said «Sie» to a child",
+"регион в тумане — пройди главу, и он откроется": "the region is in the fog — finish the chapter and it opens",
+"остров — только на корабле (скоро)": "an island — only by ship (soon)",
+"твой регион": "your region",
+"здесь уже живут соседи": "neighbours already live here",
+"сначала займи соседний регион": "first take a neighbouring region",
+"флаг на сегодня поставлен — следующий завтра": "today's flag is set — the next one tomorrow",
+"гавань построена — здесь будет флот": "the harbour is built — the fleet will be here",
+"гавань откроется в эпоху A2 (городок)": "the harbour opens in epoch A2 (the small town)",
+"сначала поставь флаг на побережье": "first set a flag on the coast",
+"построить гавань": "build the harbour",
+"флаг сегодня можно поставить": "you can set a flag today",
+"какой артикль?": "which article?",
+"нажми на регион на карте": "tap a region on the map",
+"домашний регион": "home region",
+"поставить флаг (один раз в день)": "set a flag (once a day)",
+"не хватает монет": "not enough coins",
+"пока нельзя": "not yet",
+"флаг поставлен!": "flag set!",
+"на сегодня награды за флаг собраны — флаг всё равно твой": "today's flag rewards are collected — the flag is yours anyway",
+"регион в тумане — подними Stufe героя, и он откроется": "the region is in the fog — raise the hero's Stufe and it opens"
 },
 "p": [
 [
@@ -2962,6 +3231,10 @@ window.DS_EN = {
 "{0} tasks on this lesson: slow scene, repeat after the voice, conversation, dictation in your notebook."
 ],
 [
+"Посмотри ролик, потом {0} вопроса по нему. «Дальше» откроется, когда просмотрено ≥ 80 %.",
+"Watch the video, then {0} questions about it. “Next” unlocks after ≥ 80 % has been watched."
+],
+[
 "Max hat {0}× geholfen · уже помог {1} раз. Башню строят взрослые — она растёт с главами.",
 "Max hat {0}× geholfen · helped {1} times already. Adults build the tower: it grows with the chapters."
 ],
@@ -2972,6 +3245,14 @@ window.DS_EN = {
 [
 "готово: верно {0} из {1}; верные слова ушли из «Повтора». Ошибки ничего не отнимают.",
 "done: {0} of {1} correct; correct words left Review. Mistakes take nothing away."
+],
+[
+"почти верно: {0} → пиши {1} (ä ö ü ß; ae/oe/ue/ss — только если нет таких клавиш)",
+"almost: {0} → write {1} (ä ö ü ß; ae/oe/ue/ss only without such keys)"
+],
+[
+"{0} заданий, из них {1} — всё предложение целиком. После каждого — «почему так».",
+"{0} tasks, {1} of them — the whole sentence. After each one — “why”."
 ],
 [
 "Верно: {0} из {1}. Ошибки ушли в повторение — вернутся, когда начнёшь забывать.",
@@ -2986,6 +3267,10 @@ window.DS_EN = {
 "PC double-checked: {0}. The phrase goes back to Review: listen to the model 🔊."
 ],
 [
+"Посмотри ролик{0}. «Дальше» откроется, когда просмотрено ≥ 80 %.",
+"Watch the video{0}. “Next” unlocks once ≥ 80 % is watched."
+],
+[
 "Род не угадать по смыслу — запомни слово вместе с цветом: {0} {1}.",
 "You can't guess gender from meaning: remember the word with its color: {0} {1}."
 ],
@@ -2998,6 +3283,10 @@ window.DS_EN = {
 "The AI used German not from the lesson ({0}): showing the lesson rule:"
 ],
 [
+"{0} {1}: род учим вместе со словом — по-русски он часто другой.",
+"{0} {1}: learn the article together with the word."
+],
+[
 "ИИ перепутал значение «{0}» (в уроках — «{1}») — правило урока:",
 "The AI mixed up «{0}» (in the course: “{1}”) — the lesson rule:"
 ],
@@ -3008,6 +3297,10 @@ window.DS_EN = {
 [
 "{0} фразы. Слушай медленно, по частям, сколько нужно раз.",
 "{0} phrases. Listen slowly, in parts, as many times as you need."
+],
+[
+"{0}{1} → die {2}: мн. ч. у каждого слова своё, учи сразу парой.",
+"{0}{1} → die {2}: every noun has its own plural — learn both forms together."
 ],
 [
 "❄️ {0} — «заморозка»: пропустишь день, серия не сгорит.",
@@ -3046,6 +3339,10 @@ window.DS_EN = {
 "Works ✓ The smart partner ({0}) is answering now."
 ],
 [
+"Собери всё предложение: «{0}» (есть лишние плитки)",
+"Build the whole sentence: “{0}” (there are extra tiles)"
+],
+[
 "Fast! Услышал: «{0}». Ещё раз: «{1}» — или «Weiter».",
 "Fast! I heard: \"{0}\". Once more: \"{1}\", or \"Weiter\"."
 ],
@@ -3066,8 +3363,16 @@ window.DS_EN = {
 "Will be reset: {0} lessons, {1} of them done."
 ],
 [
+"{0} коротких задания — вспомнить перед новым.",
+"{0} short tasks — recall them before the new material."
+],
+[
 "Не ответил основной — ответил запасной: {0}.",
 "The main one didn’t answer — the backup answered: {0}."
+],
+[
+"существительное пишется с большой буквы: {0}",
+"nouns are capitalised: {0}"
 ],
 [
 "{0} {1} — {2}. Тапни по {3} в мире, чтобы поговорить.",
@@ -3086,12 +3391,24 @@ window.DS_EN = {
 "{0} more wood, please · look in chests"
 ],
 [
+"следующий вид с эпохой {0}; нужны главы {1} ({2})",
+"next look with epoch {0}; needs chapters {1} ({2})"
+],
+[
 "ответов {0} из 5 — пока мало, чтобы судить",
 "{0} of 5 answers: too few to judge yet"
 ],
 [
+"умлаут: {0}, а не {1} — это другое слово/звук",
+"umlaut: {0}, not {1} — a different word/sound"
+],
+[
 "Сначала только послушай — без текста. {0}",
 "First just listen, without text. {0}"
+],
+[
+"Напиши по-немецки всё предложение: «{0}»",
+"Write the whole sentence in German: “{0}”"
 ],
 [
 "Это заклинание откроется после урока {0}",
@@ -3116,6 +3433,10 @@ window.DS_EN = {
 [
 "новая эпоха: {0} ({1}) — открыта навсегда",
 "new epoch: {0} ({1}) - open forever"
+],
+[
+"ждёт тем: главы {0} ({1}), дом не ветшает",
+"waiting for topics: chapters {0} ({1}); the house never decays"
 ],
 [
 "Ты — {0}. Отвечай вслух на реплики: {1}.",
@@ -3214,6 +3535,14 @@ window.DS_EN = {
 "The last part gives the gender: {0}."
 ],
 [
+"другое слово: нужно {0}, а не {1}",
+"different word: {0}, not {1}"
+],
+[
+"Сыграно: {0} из {1} реплик верно.",
+"Played: {0} of {1} lines correct."
+],
+[
 "улов · {0} см · какой артикль?",
 "catch · {0} cm · which article?"
 ],
@@ -3232,6 +3561,10 @@ window.DS_EN = {
 [
 "+{0} монет в мире Stillbach 🪙",
 "+{0} coins in the world of Stillbach 🪙"
+],
+[
+"Продолжаем с задания {0} из {1}.",
+"Continuing from task {0} of {1}."
 ],
 [
 "Зелье лечения: +{0} здоровья.",
@@ -3256,6 +3589,10 @@ window.DS_EN = {
 [
 "Richtig schreiben — стр. {0}",
 "Richtig schreiben: p. {0}"
+],
+[
+"здесь с маленькой буквы: {0}",
+"lower case here: {0}"
 ],
 [
 "Wort {0} / {1} · какой артикль?",
@@ -3292,6 +3629,10 @@ window.DS_EN = {
 [
 "{0} — ответил запасной: {1}.",
 "{0}: the backup answered: {1}."
+],
+[
+"потом {0} вопроса по нему",
+"then {0} questions about it"
 ],
 [
 "{0} · по карточкам урока {1}",
@@ -3402,6 +3743,18 @@ window.DS_EN = {
 "Errors in the log: {0}"
 ],
 [
+"окончание: {0}, а не {1}",
+"ending: {0}, not {1}"
+],
+[
+"не хватает слова: {0}",
+"missing word: {0}"
+],
+[
+"Твоя реплика («{0}»):",
+"Your line (“{0}”):"
+],
+[
 "глава {0} · урок {1} из {2}",
 "chapter {0} · lesson {1} of {2}"
 ],
@@ -3416,6 +3769,14 @@ window.DS_EN = {
 [
 "следующая эпоха — {0}",
 "next epoch: {0}"
+],
+[
+"Проверь себя → · {0}",
+"Check yourself → · {0}"
+],
+[
+"Обновлённый урок {0}",
+"Updated lesson {0}"
 ],
 [
 "{0} · какой артикль?",
@@ -3448,6 +3809,10 @@ window.DS_EN = {
 [
 "Начало стройки: {0}",
 "Construction starts: {0}"
+],
+[
+"артикль: {0}, а не {1}",
+"article: {0}, not {1}"
 ],
 [
 "Проверка урока {0}",
@@ -3514,6 +3879,14 @@ window.DS_EN = {
 "✓ In Review: +{0}"
 ],
 [
+"лишнее слово: {0}",
+"extra word: {0}"
+],
+[
+"просмотрено {0} %",
+"watched {0} %"
+],
+[
 "+ noch {0} · ещё {1}",
 "+ noch {0} · {1} more"
 ],
@@ -3570,6 +3943,18 @@ window.DS_EN = {
 "In this topic: {0} phrases"
 ],
 [
+"Сыграй роль: {0}",
+"Play the role: {0}"
+],
+[
+"Твоя реплика{0}:",
+"Your line{0}:"
+],
+[
+"Слова урока: {0}",
+"Lesson words: {0}"
+],
+[
 "пока в тумане{0}",
 "still in the fog{0}"
 ],
@@ -3608,6 +3993,14 @@ window.DS_EN = {
 [
 "Скачиваю… {0} %",
 "Downloading… {0} %"
+],
+[
+"мн. ч.: die {0}",
+"pl. die {0}"
+],
+[
+"Задание {0} из {1}",
+"Task {0} of {1}"
 ],
 [
 "{0} · в рюкзаке",
@@ -3666,6 +4059,22 @@ window.DS_EN = {
 "· 🏆 record {0}"
 ],
 [
+"Подсказка: {0}",
+"Hint: {0}"
+],
+[
+"Новый урок {0}",
+"New lesson {0}"
+],
+[
+"Используй: {0}",
+"Use: {0}"
+],
+[
+"Сценка {0} из {1}",
+"Scene {0} of {1}"
+],
+[
 "осталось · {0}",
 "left · {0}"
 ],
@@ -3710,6 +4119,10 @@ window.DS_EN = {
 "From the lesson: {0}"
 ],
 [
+"Пишется: {0}.",
+"Spelled: {0}."
+],
+[
 "рыбалка · {0}",
 "fishing · {0}"
 ],
@@ -3752,6 +4165,14 @@ window.DS_EN = {
 [
 "🏆 рекорд {0}",
 "🏆 record {0}"
+],
+[
+"заданий: {0}",
+"tasks: {0}"
+],
+[
+"фрагмент {0}",
+"clip {0}"
 ],
 [
 "· +{0} монет{1}",
@@ -3808,6 +4229,10 @@ window.DS_EN = {
 [
 "Ключ: {0} ✓",
 "Key: {0} ✓"
+],
+[
+"Шаг {0} из {1}",
+"Step {0} of {1}"
 ],
 [
 "с главы {0}",
@@ -3876,6 +4301,14 @@ window.DS_EN = {
 [
 "Фото: {0}",
 "Photo: {0}"
+],
+[
+"и ещё {0}",
+"and {0} more"
+],
+[
+"(мн. {0})",
+"(pl. {0})"
 ],
 [
 "· ещё {0}",

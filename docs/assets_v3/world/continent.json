@@ -1,0 +1,587 @@
+{
+ "version": 1,
+ "about": "Epoch-3 (Kontinent) 25.11, tasks\\EPOCH_WAR.md M1: der Kontinent Sprachland. Регионы = главы 1–16 (туман открывает пройденная глава), связи = соседние регионы (экспансия идёт от своих), суша/море по тайлам, место порта (Hafen, эпоха A2) и места будущего флота (M3). Сгенерировано app\\checks\\_war1_gen.py (свой код, свой арт; Unciv/0 A.D. — только идея схемы данных). Флаг ?war=1 / DS_WAR=1.",
+ "name": {
+  "de": "Sprachland",
+  "ru": "континент Шпрахланд",
+  "en": "the continent of Sprachland"
+ },
+ "visible_from_chapter": 4,
+ "tile": 24,
+ "cols": 40,
+ "rows": 22,
+ "legend": {
+  "~": "sea",
+  "A-P": "regions r1-r16 (chapters 1-16)",
+  "X-Z": "islands (M3, by ship)"
+ },
+ "map": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~III~~~~KKK~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~GGGGIIIIIKKKKKK~~~OO~~~~~~~~~~~",
+  "~~~~~~GGGGGGGIIIIIKKKKKKKOOOOO~~~~~~~~~~",
+  "~~~~~GGGGGGGGIIIIIIKKKKKKOOOOO~~~~~XXX~~",
+  "~~~~~GGGGGGGGIIIIIIKKKKKMOOOOO~~~~~XXX~~",
+  "~~~~CCGGGGGGGIIIIIIJJKMMMMOOOOO~~~~XXX~~",
+  "~~~CCCCGGGGGGIIIIIJJJJMMMMMOOOOOO~~~~~~~",
+  "~~CCCCCCGGGGGIIIIJJJJJMMMMMMOOOOOO~~~~~~",
+  "~~CCCCCCDDDDDFFFFJJJJJJMMMMMLLLLLL~~~~~~",
+  "~~CCCCCCDDDDDFFFFFJJJJJMMMMLLLLLLL~~~~~~",
+  "~CCCCCCDDDDDDFFFFFJJJJJMMMLLLLLLLL~~~~~~",
+  "~CCCCAADDDDDDFFFFFFHHHHHMLLLLLLLLL~~~~~~",
+  "~~AAAAAADDDDDFFFFFHHHHHHHLLLLLLLLL~~YYY~",
+  "~~~AAAAAADDDDFFFFHHHHHHHNNLLLLLLLL~~YYY~",
+  "~~AAAAAAAADBBEEEEEHHHHHNNNNPPPPPP~~~YYY~",
+  "~~AAAAAAABBBBBEEEEEHHHNNNNNPPPPP~~~~~~~~",
+  "~~~AAAAAABBBBBEEEEEEHNNNNNNPPPP~~~~~~~~~",
+  "~~~~~~AABBBBBBEEEEEEENNNNNNPPPP~~~~ZZZ~~",
+  "~~~~~~~BBBBBBBEEEEEEENNNN~~PP~~~~~ZZZZZ~",
+  "~~~~~~~~~BBBBBBEEEEEENNN~~~~~~~~~~~ZZZ~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "regions": [
+  {
+   "id": "r1",
+   "key": "A",
+   "chapter": 1,
+   "art": "das",
+   "de": "Dorf",
+   "ru": "деревня Штилльбах",
+   "en": "the village of Stillbach",
+   "terrain": "dorf",
+   "seed": [
+    6,
+    15
+   ],
+   "flag_de": "Unsere Flagge weht im Dorf.",
+   "tiles": 37,
+   "home": true,
+   "kapitel_de": "Herzlich willkommen!"
+  },
+  {
+   "id": "r2",
+   "key": "B",
+   "chapter": 2,
+   "art": "die",
+   "de": "Wiese",
+   "ru": "луг",
+   "en": "the meadow",
+   "terrain": "wiese",
+   "seed": [
+    11,
+    18
+   ],
+   "flag_de": "Unsere Flagge weht auf der Wiese.",
+   "tiles": 31,
+   "home": false,
+   "kapitel_de": "Kontakte"
+  },
+  {
+   "id": "r3",
+   "key": "C",
+   "chapter": 3,
+   "art": "der",
+   "de": "Wald",
+   "ru": "лес",
+   "en": "the forest",
+   "terrain": "wald",
+   "seed": [
+    4,
+    9
+   ],
+   "flag_de": "Unsere Flagge weht im Wald.",
+   "tiles": 34,
+   "home": false,
+   "kapitel_de": "Wie heißt das auf Deutsch?"
+  },
+  {
+   "id": "r4",
+   "key": "D",
+   "chapter": 4,
+   "art": "der",
+   "de": "Fluss",
+   "ru": "река",
+   "en": "the river",
+   "terrain": "fluss",
+   "seed": [
+    10,
+    12
+   ],
+   "flag_de": "Unsere Flagge weht am Fluss.",
+   "tiles": 32,
+   "home": false,
+   "kapitel_de": "Einen Kaffee, bitte."
+  },
+  {
+   "id": "r5",
+   "key": "E",
+   "chapter": 5,
+   "art": "der",
+   "de": "Hof",
+   "ru": "ферма",
+   "en": "the farm",
+   "terrain": "feld",
+   "seed": [
+    16,
+    17
+   ],
+   "flag_de": "Unsere Flagge weht auf dem Hof.",
+   "tiles": 36,
+   "home": false,
+   "kapitel_de": "Die Woche von Familie Berger"
+  },
+  {
+   "id": "r6",
+   "key": "F",
+   "chapter": 6,
+   "art": "die",
+   "de": "Mühle",
+   "ru": "мельница",
+   "en": "the mill",
+   "terrain": "wiese",
+   "seed": [
+    15,
+    12
+   ],
+   "flag_de": "Unsere Flagge weht an der Mühle.",
+   "tiles": 29,
+   "home": false,
+   "kapitel_de": "Das schmeckt gut!"
+  },
+  {
+   "id": "r7",
+   "key": "G",
+   "chapter": 7,
+   "art": "der",
+   "de": "See",
+   "ru": "озеро",
+   "en": "the lake",
+   "terrain": "see",
+   "seed": [
+    9,
+    5
+   ],
+   "flag_de": "Unsere Flagge weht am See.",
+   "tiles": 45,
+   "home": false,
+   "kapitel_de": "Meine Familie und ich"
+  },
+  {
+   "id": "r8",
+   "key": "H",
+   "chapter": 8,
+   "art": "die",
+   "de": "Stadt",
+   "ru": "город",
+   "en": "the town",
+   "terrain": "stadt",
+   "seed": [
+    20,
+    14
+   ],
+   "flag_de": "Unsere Flagge weht in der Stadt.",
+   "tiles": 28,
+   "home": false,
+   "kapitel_de": "Hier wohnen wir."
+  },
+  {
+   "id": "r9",
+   "key": "I",
+   "chapter": 9,
+   "art": "der",
+   "de": "Berg",
+   "ru": "гора",
+   "en": "the mountain",
+   "terrain": "berg",
+   "seed": [
+    15,
+    5
+   ],
+   "flag_de": "Unsere Flagge weht auf dem Berg.",
+   "tiles": 40,
+   "home": false,
+   "kapitel_de": "Endlich Freizeit!"
+  },
+  {
+   "id": "r10",
+   "key": "J",
+   "chapter": 10,
+   "art": "das",
+   "de": "Tal",
+   "ru": "долина",
+   "en": "the valley",
+   "terrain": "wiese",
+   "seed": [
+    20,
+    9
+   ],
+   "flag_de": "Unsere Flagge weht im Tal.",
+   "tiles": 27,
+   "home": false,
+   "kapitel_de": "Neu hier?"
+  },
+  {
+   "id": "r11",
+   "key": "K",
+   "chapter": 11,
+   "art": "die",
+   "de": "Burg",
+   "ru": "крепость",
+   "en": "the castle",
+   "terrain": "berg",
+   "seed": [
+    21,
+    3
+   ],
+   "flag_de": "Unsere Flagge weht auf der Burg.",
+   "tiles": 28,
+   "home": false,
+   "kapitel_de": "Alles Gute!"
+  },
+  {
+   "id": "r12",
+   "key": "L",
+   "chapter": 12,
+   "art": "die",
+   "de": "Küste",
+   "ru": "побережье",
+   "en": "the coast",
+   "terrain": "kueste",
+   "seed": [
+    29,
+    12
+   ],
+   "flag_de": "Unsere Flagge weht an der Küste.",
+   "tiles": 47,
+   "home": false,
+   "kapitel_de": "Unterwegs"
+  },
+  {
+   "id": "r13",
+   "key": "M",
+   "chapter": 13,
+   "art": "die",
+   "de": "Quelle",
+   "ru": "родник",
+   "en": "the spring",
+   "terrain": "wald",
+   "seed": [
+    24,
+    8
+   ],
+   "flag_de": "Unsere Flagge weht an der Quelle.",
+   "tiles": 29,
+   "home": false,
+   "kapitel_de": "Gute Besserung!"
+  },
+  {
+   "id": "r14",
+   "key": "N",
+   "chapter": 14,
+   "art": "das",
+   "de": "Feld",
+   "ru": "поле",
+   "en": "the field",
+   "terrain": "feld",
+   "seed": [
+    24,
+    17
+   ],
+   "flag_de": "Unsere Flagge weht auf dem Feld.",
+   "tiles": 30,
+   "home": false,
+   "kapitel_de": "Was kann ich für Sie tun?"
+  },
+  {
+   "id": "r15",
+   "key": "O",
+   "chapter": 15,
+   "art": "der",
+   "de": "Hügel",
+   "ru": "холм",
+   "en": "the hill",
+   "terrain": "wiese",
+   "seed": [
+    28,
+    5
+   ],
+   "flag_de": "Unsere Flagge weht auf dem Hügel.",
+   "tiles": 34,
+   "home": false,
+   "kapitel_de": "Ein Leben lang lernen"
+  },
+  {
+   "id": "r16",
+   "key": "P",
+   "chapter": 16,
+   "art": "der",
+   "de": "Marktplatz",
+   "ru": "рыночная площадь",
+   "en": "the market square",
+   "terrain": "stadt",
+   "seed": [
+    29,
+    17
+   ],
+   "flag_de": "Unsere Flagge weht auf dem Marktplatz.",
+   "tiles": 21,
+   "home": false,
+   "kapitel_de": "Märkte"
+  }
+ ],
+ "islands": [
+  {
+   "id": "ix",
+   "key": "X",
+   "art": "die",
+   "de": "Sonneninsel",
+   "ru": "Солнечный остров",
+   "en": "Sun Island",
+   "topic_de": "Wetter",
+   "topic_ru": "погода",
+   "topic_en": "weather",
+   "seed": [
+    36,
+    5
+   ],
+   "need": "flotte"
+  },
+  {
+   "id": "iy",
+   "key": "Y",
+   "art": "die",
+   "de": "Reiseinsel",
+   "ru": "остров путешествий",
+   "en": "Travel Island",
+   "topic_de": "Reisen",
+   "topic_ru": "путешествия",
+   "topic_en": "travel",
+   "seed": [
+    37,
+    14
+   ],
+   "need": "flotte"
+  },
+  {
+   "id": "iz",
+   "key": "Z",
+   "art": "die",
+   "de": "Obstinsel",
+   "ru": "Фруктовый остров",
+   "en": "Fruit Island",
+   "topic_de": "Essen",
+   "topic_ru": "еда",
+   "topic_en": "food",
+   "seed": [
+    36,
+    19
+   ],
+   "need": "flotte"
+  }
+ ],
+ "links": [
+  [
+   "r1",
+   "r2"
+  ],
+  [
+   "r1",
+   "r3"
+  ],
+  [
+   "r1",
+   "r4"
+  ],
+  [
+   "r2",
+   "r4"
+  ],
+  [
+   "r2",
+   "r5"
+  ],
+  [
+   "r3",
+   "r4"
+  ],
+  [
+   "r3",
+   "r7"
+  ],
+  [
+   "r4",
+   "r6"
+  ],
+  [
+   "r4",
+   "r7"
+  ],
+  [
+   "r5",
+   "r6"
+  ],
+  [
+   "r5",
+   "r8"
+  ],
+  [
+   "r5",
+   "r14"
+  ],
+  [
+   "r6",
+   "r8"
+  ],
+  [
+   "r6",
+   "r9"
+  ],
+  [
+   "r6",
+   "r10"
+  ],
+  [
+   "r7",
+   "r9"
+  ],
+  [
+   "r8",
+   "r10"
+  ],
+  [
+   "r8",
+   "r12"
+  ],
+  [
+   "r8",
+   "r13"
+  ],
+  [
+   "r8",
+   "r14"
+  ],
+  [
+   "r9",
+   "r10"
+  ],
+  [
+   "r9",
+   "r11"
+  ],
+  [
+   "r10",
+   "r11"
+  ],
+  [
+   "r10",
+   "r13"
+  ],
+  [
+   "r11",
+   "r13"
+  ],
+  [
+   "r11",
+   "r15"
+  ],
+  [
+   "r12",
+   "r13"
+  ],
+  [
+   "r12",
+   "r14"
+  ],
+  [
+   "r12",
+   "r15"
+  ],
+  [
+   "r12",
+   "r16"
+  ],
+  [
+   "r13",
+   "r15"
+  ],
+  [
+   "r14",
+   "r16"
+  ]
+ ],
+ "sea_routes": [
+  [
+   "r12",
+   "ix"
+  ],
+  [
+   "r12",
+   "iy"
+  ],
+  [
+   "r12",
+   "iz"
+  ]
+ ],
+ "port": {
+  "region": "r12",
+  "tile": [
+   33,
+   12
+  ],
+  "berths": [
+   [
+    34,
+    12
+   ],
+   [
+    35,
+    11
+   ],
+   [
+    35,
+    13
+   ]
+  ]
+ },
+ "hafen": {
+  "epoch": "A2",
+  "cost": 10,
+  "art": "der",
+  "de": "Hafen",
+  "ru": "гавань",
+  "en": "the harbour"
+ },
+ "flag": {
+  "per_day": 1,
+  "coins": 2,
+  "cap_kind": "war",
+  "need_link": true
+ },
+ "modes": {
+  "both": "регион N открыт = глава N пройдена (ds_proto.app)",
+  "game": "«Только игра»: Stufe N = главы 1…N открыты для мира (DSMode.chapters); континент виден со Stufe 3 (= DSMode.lock(4))"
+ },
+ "ghost_armies": {
+  "enabled": false,
+  "mode": "game",
+  "list": [],
+  "about": "ЗАДЕЛ (автор 25.11 15:30), не реализовано: соревновательный режим в «Только игра» (дуэли, лиги) — «призрачные» армии соседей = сохранённые снимки чужих отрядов, стоят в регионе, бой с ними идёт офлайн против снимка. Заполнит будущий этап.",
+  "schema": {
+   "id": "ghost id",
+   "region": "rN — где стоит призрак",
+   "owner": "ghost:<имя/ник>",
+   "epoch": "A1|A2|B1",
+   "units": [
+    {
+     "unit": "id из units.json (Epoch-4)",
+     "n": "сколько"
+    }
+   ],
+   "power": "сила отряда (число)",
+   "league": "лига/ранг",
+   "seen": "время снимка (ms)",
+   "expires": "до какого времени стоит (ms)"
+  }
+ }
+}

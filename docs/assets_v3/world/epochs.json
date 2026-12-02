@@ -4,7 +4,7 @@
     { "id": "A1", "de": "das Dorf", "ru": "деревня", "gate": null },
     { "id": "A2", "de": "das Städtchen", "ru": "городок", "gate": { "reach": 17, "restore": 3, "words": 40 },
       "news": [
-        { "de": "Stillbach ist jetzt ein Städtchen: Fähnchen über den Häusern.", "ru": "Штилльбах теперь городок: флажки над домами." },
+        { "de": "Stillbach ist jetzt ein Städtchen: Steinsockel, Ziegeldächer, Fachwerk und Laternen.", "ru": "Штилльбах теперь городок: дома перестроены — каменный цоколь, черепица, фахверк, фонари." },
         { "de": "Neue Grammatik-Forschung: das Präteritum, weil und dass, Wechselpräpositionen.", "ru": "новые исследования грамматики уровня A2 — открываются главами A2." },
         { "de": "Ein Bonus nach Wahl: 1 aus 3.", "ru": "бонус на выбор — один из трёх; учебные темы открываются все, бонус только ускоряет мир." }
       ],
@@ -15,7 +15,7 @@
       ] },
     { "id": "B1", "de": "die Stadt", "ru": "город", "gate": { "reach": 33, "restore": 3, "words": 120 },
       "news": [
-        { "de": "Stillbach ist jetzt eine Stadt.", "ru": "Штилльбах теперь город." },
+        { "de": "Stillbach ist jetzt eine Stadt: Backstein, Balkone, Straßenlaternen und Pflaster.", "ru": "Штилльбах теперь город: кирпич, балконы, уличные фонари, мостовая." },
         { "de": "Neue Grammatik-Forschung: Konjunktiv II, Relativsätze, Passiv.", "ru": "новые исследования грамматики уровня B1." },
         { "de": "Ein Bonus nach Wahl: 1 aus 3.", "ru": "бонус на выбор — один из трёх." }
       ],
